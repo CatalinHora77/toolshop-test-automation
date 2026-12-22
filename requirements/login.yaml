@@ -1,0 +1,169 @@
+# Requirements baseline: user login
+#
+# IDs are permanent. A requirement that changes keeps its ID and gets a higher
+# `revision`. A requirement that no longer applies gets `status: retired`; it is
+# never deleted or renumbered, so old results and defects keep pointing at the right thing.
+#
+# origin:  source    taken from the product's user stories (see `source`)
+#          derived   added by the test team (for example from a security baseline); needs PO sign-off
+# status:  proposed  drafted (often by the ingest-requirement skill), not yet agreed
+#          baselined agreed by a person (checkpoint CP1); test cases may be designed against it
+#          retired   no longer applies; kept for history
+
+area: LOGIN
+title: User login and authentication
+source:
+  document: Practice Software Testing user stories, Sprint 5 ("User Login", "Checkout - Sign In")
+  url: https://testsmith-io.github.io/practice-software-testing/#/user-stories/v5
+
+requirements:
+  - id: REQ-LOGIN-001
+    revision: 1
+    title: Login form validates input before submitting
+    origin: source
+    status: baselined
+    priority: high
+    statement: >
+      The login form has an email field and a password field. Both are required, and
+      the email must be a valid email address. Invalid input is reported per field and
+      the form is not submitted.
+    acceptance_criteria:
+      - id: AC1
+        text: Submitting with an empty email shows "Email is required".
+      - id: AC2
+        text: Submitting with a malformed email shows "Email format is invalid".
+      - id: AC3
+        text: Submitting with an empty password shows "Password is required".
+
+  - id: REQ-LOGIN-002
+    revision: 1
+    title: Successful login redirects by role
+    origin: source
+    status: baselined
+    priority: high
+    statement: >
+      A user who submits valid credentials is authenticated and redirected according to
+      their role: customers to /account, administrators to /admin/dashboard.
+    acceptance_criteria:
+      - id: AC1
+        text: A customer with valid credentials lands on /account ("My account") and is shown as signed in.
+      - id: AC2
+        text: An administrator with valid credentials lands on /admin/dashboard.
+      - id: AC3
+        text: Authentication issues a bearer token that identifies the signed-in user (API).
+
+  - id: REQ-LOGIN-003
+    revision: 1
+    title: Invalid credentials are rejected with a generic message
+    origin: source
+    status: baselined
+    priority: high
+    statement: >
+      If the email and password combination is not valid, the user is not authenticated
+      and the message "Invalid email or password" is shown.
+    acceptance_criteria:
+      - id: AC1
+        text: A registered email with a wrong password shows "Invalid email or password" and the user stays signed out.
+      - id: AC2
+        text: An unregistered email shows the same message, with no hint about which part was wrong.
+      - id: AC3
+        text: The API rejects invalid credentials with 401 and issues no token.
+    notes: AC2 follows from "Invalid email or password" being the only message. This interpretation is flagged to the PO.
+
+  - id: REQ-LOGIN-004
+    revision: 1
+    title: Account is locked after three consecutive failed attempts
+    origin: source
+    status: baselined
+    priority: high
+    statement: >
+      After 3 consecutive failed login attempts, the next attempt is refused with
+      "Account locked, too many failed attempts. Please contact the administrator."
+      The API responds with HTTP 423.
+    acceptance_criteria:
+      - id: AC1
+        text: The attempt after 3 consecutive failures returns HTTP 423 with the locked message (API).
+      - id: AC2
+        text: The UI shows the locked message on that attempt.
+      - id: AC3
+        text: Once the account is locked, even the correct password does not authenticate.
+      - id: AC4
+        text: Only consecutive failures count; a successful login resets the counter.
+    notes: AC4 is our reading of "consecutive". The reference build behaves this way; still to be confirmed with the PO.
+
+  - id: REQ-LOGIN-005
+    revision: 1
+    title: Administrator accounts are never locked
+    origin: source
+    status: baselined
+    priority: medium
+    statement: Administrator accounts are not locked, whatever the number of failed attempts.
+    acceptance_criteria:
+      - id: AC1
+        text: After more than 3 failed attempts, an administrator can still log in with the correct password.
+
+  - id: REQ-LOGIN-006
+    revision: 1
+    title: Disabled accounts cannot log in
+    origin: source
+    status: baselined
+    priority: medium
+    statement: >
+      An account that an administrator has disabled is refused with "Account disabled."
+      and the user is not authenticated. Enabling the account again restores access.
+    acceptance_criteria:
+      - id: AC1
+        text: Logging in with a disabled account shows "Account disabled." and does not authenticate.
+      - id: AC2
+        text: After the account is enabled again, the same user can log in.
+    notes: Not covered yet. Needs an admin API helper that disables and enables a throwaway user.
+
+  - id: REQ-LOGIN-007
+    revision: 1
+    title: Two-factor (TOTP) login
+    origin: source
+    status: baselined
+    priority: medium
+    statement: >
+      For an account with TOTP enabled, a 6-digit code field appears after a valid email
+      and password. A valid code completes the login; an invalid code shows "Invalid TOTP".
+    acceptance_criteria:
+      - id: AC1
+        text: Valid credentials for a TOTP account show the TOTP field instead of logging in.
+      - id: AC2
+        text: A valid TOTP code completes the login and redirects by role.
+      - id: AC3
+        text: An invalid code shows "Invalid TOTP".
+    notes: Not covered yet. Needs a fresh user with TOTP set up, and an RFC 6238 code generator in src/data.
+
+  - id: REQ-LOGIN-008
+    revision: 1
+    title: Sign in with Google
+    origin: source
+    status: baselined
+    priority: low
+    statement: A "Sign in with Google" button opens a popup; when sign-in succeeds the user is logged in and redirected.
+    acceptance_criteria:
+      - id: AC1
+        text: The button opens a 500x400 popup to Google.
+      - id: AC2
+        text: A successful Google sign-in logs the user in and redirects to their account.
+    notes: Third-party identity provider. A candidate for a manual test or a stubbed OAuth flow; deliberately not covered.
+
+  - id: REQ-LOGIN-009
+    revision: 1
+    title: Authentication responses never expose credential material
+    origin: derived
+    status: proposed
+    priority: high
+    statement: >
+      No API response returns a user's password or password hash (login, registration,
+      profile). Derived from the security baseline that applies to any regulated product.
+    acceptance_criteria:
+      - id: AC1
+        text: GET /users/me does not contain a password field.
+      - id: AC2
+        text: POST /users/register does not echo a password field.
+    notes: >
+      Derived after the defective build was seen returning password hashes during exploratory
+      API testing. It stays "proposed" until the product owner accepts it into the baseline.

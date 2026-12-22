@@ -1,0 +1,64 @@
+requirement: REQ-LOGIN-002
+requirement_revision: 1
+designed_by: ai/claude (design-test-cases skill)
+design_techniques:
+  - equivalence partitioning by role (customer / admin)
+  - layered check (UI behaviour and API contract)
+coverage:
+  AC1: [ TC-LOGIN-002-01 ]
+  AC2: [ TC-LOGIN-002-02 ]
+  AC3: [ TC-LOGIN-002-03 ]
+open_questions: []
+
+cases:
+  - id: TC-LOGIN-002-01
+    title: Customer is redirected to My account after login
+    level: ui
+    type: positive
+    priority: high
+    preconditions: [ User is signed out, A freshly registered customer ]
+    steps:
+      - action: Open the login page
+        expected: The login form is shown
+      - action: Enter the customer email and password, then submit
+        expected: The browser is redirected to /account
+      - action: Verify the My account page is shown with the customer name in the navigation
+        expected: The page title is "My account"; the navigation user menu shows the registered customer's first and last name
+    automation:
+      spec: tests/ui/login/login-success.spec.ts
+    approval:
+      status: draft
+
+  - id: TC-LOGIN-002-02
+    title: Admin is redirected to the admin dashboard after login
+    level: ui
+    type: positive
+    priority: high
+    preconditions: [ User is signed out, The seeded admin account exists ]
+    steps:
+      - action: Open the login page
+        expected: The login form is shown
+      - action: Enter the admin email and password, then submit
+        expected: The browser is redirected to /admin/dashboard
+      - action: Verify the admin dashboard is shown
+        expected: The dashboard heading is visible
+    automation:
+      spec: tests/ui/login/login-success.spec.ts
+    approval:
+      status: draft
+
+  - id: TC-LOGIN-002-03
+    title: Valid credentials return a bearer token that identifies the user
+    level: api
+    type: positive
+    priority: high
+    preconditions: [ A freshly registered customer ]
+    steps:
+      - action: POST /users/login with the customer credentials
+        expected: 200; the body has access_token, token_type "bearer" and expires_in > 0
+      - action: GET /users/me with the token
+        expected: 200; email equals the customer's email
+    automation:
+      spec: tests/api/login/login-api.spec.ts
+    approval:
+      status: draft

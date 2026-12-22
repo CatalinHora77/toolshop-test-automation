@@ -1,0 +1,62 @@
+requirement: REQ-LOGIN-003
+requirement_revision: 1
+designed_by: ai/claude (design-test-cases skill)
+design_techniques:
+  - equivalence partitioning (registered email with wrong password / unregistered email)
+  - error guessing (user enumeration through different messages)
+coverage:
+  AC1: [ TC-LOGIN-003-01 ]
+  AC2: [ TC-LOGIN-003-02 ]
+  AC3: [ TC-LOGIN-003-03 ]
+open_questions: []
+risks:
+  - Failed logins against a SHARED account can lock it (REQ-LOGIN-004), and the seeded demo customer is shared by everyone on the internet (docs/triage-log.md T-001). Every case therefore uses its own freshly registered customer.
+
+cases:
+  - id: TC-LOGIN-003-01
+    title: Wrong password for a registered email is rejected
+    level: ui
+    type: negative
+    priority: high
+    preconditions: [ User is signed out, A freshly registered customer ]
+    steps:
+      - action: Open the login page
+        expected: The login form is shown
+      - action: Enter a registered email with a wrong password, then submit
+        expected: '"Invalid email or password" is shown'
+      - action: Verify the user is still on the login page and not signed in
+        expected: The URL is /auth/login; "Sign in" is shown in the navigation and there is no user menu
+    automation:
+      spec: tests/ui/login/login-invalid-credentials.spec.ts
+    approval:
+      status: draft
+
+  - id: TC-LOGIN-003-02
+    title: Unregistered email gets the same generic message
+    level: ui
+    type: negative
+    priority: medium
+    preconditions: [ User is signed out ]
+    steps:
+      - action: Open the login page
+        expected: The login form is shown
+      - action: Enter an unregistered email with any password, then submit
+        expected: '"Invalid email or password" is shown (identical to the wrong-password case); the user stays on the login page'
+    automation:
+      spec: tests/ui/login/login-invalid-credentials.spec.ts
+    approval:
+      status: draft
+
+  - id: TC-LOGIN-003-03
+    title: Wrong password is rejected with 401 and no token
+    level: api
+    type: negative
+    priority: high
+    preconditions: [ A freshly registered customer ]
+    steps:
+      - action: POST /users/login with a registered email and a wrong password
+        expected: 401; no access_token in the body
+    automation:
+      spec: tests/api/login/login-api.spec.ts
+    approval:
+      status: draft

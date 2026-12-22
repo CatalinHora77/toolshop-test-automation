@@ -1,0 +1,27 @@
+requirement: REQ-LOGIN-005
+requirement_revision: 1
+designed_by: ai/claude (design-test-cases skill)
+design_techniques:
+  - boundary value analysis (one attempt beyond the customer lock threshold)
+coverage:
+  AC1: [ TC-LOGIN-005-01 ]
+open_questions: []
+risks:
+  - Uses the shared seeded admin. This is safe on the reference build, because admins are never locked. If a build wrongly locks admins, this test locks the shared admin. That is the defect we want to see, but it can make other admin tests in the same run fail; run it alone if that happens.
+
+cases:
+  - id: TC-LOGIN-005-01
+    title: Admin account is not locked after repeated failures
+    level: api
+    type: negative
+    priority: medium
+    preconditions: [ The seeded admin account exists ]
+    steps:
+      - action: Four failed admin login attempts
+        expected: 401 each time (never 423)
+      - action: Admin logs in with the correct password
+        expected: 200 with an access_token
+    automation:
+      spec: tests/api/login/lockout-api.spec.ts
+    approval:
+      status: draft

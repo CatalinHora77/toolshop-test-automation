@@ -1,0 +1,65 @@
+requirement: REQ-LOGIN-001
+requirement_revision: 1
+designed_by: ai/claude (design-test-cases skill)
+design_techniques:
+  - equivalence partitioning (empty / malformed / valid email)
+  - one factor at a time (only one field invalid per case, where possible)
+coverage:
+  AC1: [ TC-LOGIN-001-01 ]
+  AC2: [ TC-LOGIN-001-02 ]
+  AC3: [ TC-LOGIN-001-01, TC-LOGIN-001-03 ]
+open_questions:
+  - The reference build also shows "Password length is invalid" for very short passwords. The Sprint 5 login story has no length rule. Is it a requirement? Not tested until answered.
+
+cases:
+  - id: TC-LOGIN-001-01
+    title: Empty form shows required-field errors
+    level: ui
+    type: negative
+    priority: high
+    preconditions: [ User is signed out ]
+    steps:
+      - action: Open the login page
+        expected: The login form with email and password fields is shown
+      - action: Submit the form without entering email or password
+        expected: '"Email is required" is shown for email and "Password is required" for password; no login request is sent to the server; the user stays on the login page'
+    automation:
+      spec: tests/ui/login/login-validation.spec.ts
+    approval:
+      status: draft
+
+  - id: TC-LOGIN-001-02
+    title: Malformed email is rejected
+    level: ui
+    type: negative
+    priority: high
+    preconditions: [ User is signed out ]
+    data:
+      - { label: no-at-sign, email: plainaddress }
+      - { label: missing-domain, email: "jane.doe@" }
+      - { label: missing-local-part, email: "@example.com" }
+    steps:
+      - action: Open the login page
+        expected: The login form is shown
+      - action: Enter malformed email "<email>" and a non-empty password, then submit
+        expected: '"Email format is invalid" is shown for email; no login request is sent to the server; the user stays on the login page'
+    automation:
+      spec: tests/ui/login/login-validation.spec.ts
+    approval:
+      status: draft
+
+  - id: TC-LOGIN-001-03
+    title: Valid email with empty password shows only the password error
+    level: ui
+    type: negative
+    priority: medium
+    preconditions: [ User is signed out, A freshly registered customer ]
+    steps:
+      - action: Open the login page
+        expected: The login form is shown
+      - action: Enter a registered email, leave the password empty, then submit
+        expected: '"Password is required" is shown; no email error is shown; no login request is sent to the server; the user stays on the login page'
+    automation:
+      spec: tests/ui/login/login-validation.spec.ts
+    approval:
+      status: draft

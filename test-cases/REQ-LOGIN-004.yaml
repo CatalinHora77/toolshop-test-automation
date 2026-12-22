@@ -1,0 +1,98 @@
+requirement: REQ-LOGIN-004
+requirement_revision: 1
+designed_by: ai/claude (design-test-cases skill)
+design_techniques:
+  - state transition (Active -[fail]-> 1 -[fail]-> 2 -[fail]-> Locked; a success resets to Active)
+  - boundary value analysis on the failure count (2 = below, 3 = at the threshold, the 4th attempt is the first refused)
+model: |
+  Active(0) --fail--> Active(1) --fail--> Active(2) --fail--> Locked
+  Active(n) --success--> Active(0)
+  Locked    --any attempt--> Locked (423)
+coverage:
+  AC1: [ TC-LOGIN-004-01 ]
+  AC2: [ TC-LOGIN-004-04 ]
+  AC3: [ TC-LOGIN-004-02 ]
+  AC4: [ TC-LOGIN-004-03 ]
+open_questions:
+  - Does a locked account unlock automatically after some time, or only through an administrator? The story says "contact the administrator". Not tested.
+test_data:
+  - Every case registers its own throwaway user through the API. The shared seeded accounts are never locked.
+
+cases:
+  - id: TC-LOGIN-004-01
+    title: Fourth attempt after three consecutive failures returns 423 Locked
+    level: api
+    type: negative
+    priority: high
+    preconditions: [ A freshly registered user ]
+    steps:
+      - action: "Failed attempt 1: wrong password"
+        expected: 401
+      - action: "Failed attempt 2: wrong password"
+        expected: 401
+      - action: "Failed attempt 3: wrong password"
+        expected: 401
+      - action: "Attempt 4: wrong password"
+        expected: '423 with error "Account locked, too many failed attempts. Please contact the administrator."'
+    automation:
+      spec: tests/api/login/lockout-api.spec.ts
+    approval:
+      status: draft
+
+  - id: TC-LOGIN-004-02
+    title: A locked account cannot log in even with the correct password
+    level: api
+    type: negative
+    priority: high
+    preconditions: [ A freshly registered user ]
+    steps:
+      - action: Lock the account with three failed attempts
+        expected: Each of the three attempts is refused with 401
+      - action: Log in with the correct password
+        expected: 423; no access_token
+    automation:
+      spec: tests/api/login/lockout-api.spec.ts
+    approval:
+      status: draft
+
+  - id: TC-LOGIN-004-03
+    title: A successful login resets the failed-attempt counter
+    level: api
+    type: boundary
+    priority: medium
+    preconditions: [ A freshly registered user ]
+    steps:
+      - action: Two failed attempts (below the threshold)
+        expected: 401 each time
+      - action: Correct password
+        expected: 200
+      - action: Two more failed attempts (4 failures in total, but not consecutive)
+        expected: 401 each time
+      - action: Correct password again
+        expected: 200; the account is not locked
+    automation:
+      spec: tests/api/login/lockout-api.spec.ts
+    approval:
+      status: draft
+
+  - id: TC-LOGIN-004-04
+    title: Locked-account message is shown on the attempt after three failures
+    level: ui
+    type: negative
+    priority: high
+    preconditions: [ A freshly registered user ]
+    steps:
+      - action: Open the login page
+        expected: The login form is shown
+      - action: "Failed attempt 1: submit the user's email with a wrong password"
+        expected: '"Invalid email or password" is shown for this attempt (after the server responds)'
+      - action: "Failed attempt 2: submit the user's email with a wrong password"
+        expected: '"Invalid email or password" is shown for this attempt'
+      - action: "Failed attempt 3: submit the user's email with a wrong password"
+        expected: '"Invalid email or password" is shown for this attempt'
+      - action: "Attempt 4: submit a wrong password again"
+        expected: '"Account locked, too many failed attempts. Please contact the administrator." is shown'
+    automation:
+      spec: tests/ui/login/login-lockout.spec.ts
+    approval:
+      status: draft

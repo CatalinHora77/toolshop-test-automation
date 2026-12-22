@@ -1,0 +1,32 @@
+# Template for test-cases/<REQ-ID>.yaml: one file per requirement.
+# Written by the test-designer agent or a person. Approval blocks are written ONLY by `npm run approve`.
+
+requirement: REQ-AREA-NNN
+requirement_revision: 1                             # the requirement revision this design was made against
+designed_by: ai/claude (design-test-cases skill)    # or a person's name
+design_techniques:
+  - equivalence partitioning (...)
+  - boundary value analysis (...)
+# model: |                                          # for stateful behaviour: the state machine the cases walk through
+#   A --event--> B
+coverage:                                           # every acceptance criterion -> at least one case (or explain in open_questions)
+  AC1: [ TC-AREA-NNN-01 ]
+open_questions: []                                  # ambiguities for the PO; never resolved by guessing
+risks: []                                           # e.g. shared test data, side effects on other tests
+
+cases:
+  - id: TC-AREA-NNN-01
+    title: <one behaviour, readable as a sentence>
+    level: ui                                       # ui | api
+    type: negative                                  # positive | negative | boundary | security
+    priority: high                                  # high | medium | low
+    preconditions: [ <state before step 1> ]
+    # data:                                         # optional: data-driven variants, each its own test and evidence
+    #   - { label: <slug>, value: <...> }
+    steps:                                          # each step becomes one evidence.step with the same wording
+      - action: <what the tester does>
+        expected: <observable result: exact message, URL or status code>
+    automation:
+      spec: tests/<ui|api>/<area>/<file>.spec.ts
+    approval:
+      status: draft

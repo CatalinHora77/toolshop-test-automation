@@ -1,0 +1,41 @@
+requirement: REQ-LOGIN-009
+requirement_revision: 1
+designed_by: ai/claude (design-test-cases skill)
+design_techniques:
+  - error guessing / security baseline (sensitive data exposure)
+coverage:
+  AC1: [ TC-LOGIN-009-01 ]
+  AC2: [ TC-LOGIN-009-02 ]
+open_questions:
+  - REQ-LOGIN-009 is a derived requirement with status "proposed". These cases can be approved now, but their results count toward the baseline only after the PO accepts the requirement.
+
+cases:
+  - id: TC-LOGIN-009-01
+    title: GET /users/me does not return the password or its hash
+    level: api
+    type: security
+    priority: high
+    preconditions: [ A freshly registered customer ]
+    steps:
+      - action: Log in as the customer
+        expected: 200 with a non-empty access_token
+      - action: GET /users/me and inspect the fields returned
+        expected: No field whose name suggests credential material (password, hash, salt, secret), at any depth of the response
+    automation:
+      spec: tests/api/login/credential-exposure-api.spec.ts
+    approval:
+      status: draft
+
+  - id: TC-LOGIN-009-02
+    title: POST /users/register does not echo the password or its hash
+    level: api
+    type: security
+    priority: high
+    preconditions: []
+    steps:
+      - action: Register a fresh user and inspect the fields returned
+        expected: 201; no field whose name suggests credential material (password, hash, salt, secret), at any depth of the response
+    automation:
+      spec: tests/api/login/credential-exposure-api.spec.ts
+    approval:
+      status: draft
