@@ -1,0 +1,11 @@
+node_modules/
+playwright/.cache/
+/reports/
+/test-results/
+
+# Evidence from local runs is scratch. Runs that matter (baselines, runs a defect
+# points at) are copied to evidence-archive/ by `npm run evidence:archive` and committed.
+/evidence/
+
+.env
+.claude/settings.local.json

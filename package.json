@@ -1,0 +1,32 @@
+{
+  "name": "toolshop-test-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Traceable, AI-assisted Playwright + TypeScript test automation for the Practice Software Testing (Toolshop) demo shop",
+  "type": "commonjs",
+  "scripts": {
+    "test": "playwright test --project=prod",
+    "test:bugs": "playwright test --project=bugs",
+    "test:all": "playwright test",
+    "test:req": "tsx scripts/run-by-id.ts",
+    "test:headed": "playwright test tests/ui --project=prod --headed --workers=1",
+    "test:headed:bugs": "playwright test tests/ui --project=bugs --headed --workers=1",
+    "test:visual": "playwright test --ui",
+    "typecheck": "tsc --noEmit",
+    "validate": "tsx scripts/validate-artifacts.ts",
+    "trace": "tsx scripts/trace-matrix.ts",
+    "trace:check": "tsx scripts/trace-matrix.ts --check",
+    "approve": "tsx scripts/approve.ts",
+    "defect:file": "tsx scripts/file-defect.ts",
+    "evidence:archive": "tsx scripts/archive-evidence.ts",
+    "evidence:verify": "tsx scripts/verify-evidence.ts",
+    "report": "playwright show-report reports/html"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "yaml": "^2.9.1"
+  }
+}

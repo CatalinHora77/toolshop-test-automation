@@ -1,0 +1,2 @@
+# Archived evidence is protected by SHA256SUMS: git must never rewrite its line endings.
+evidence-archive/** -text
