@@ -1,0 +1,64 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  traceability-gate:
+    name: Traceability and static checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run validate
+      # --strict: an automated test whose design is draft or stale fails the build.
+      - run: npm run trace:check -- --strict
+
+  prod:
+    name: Reference build (must pass)
+    needs: traceability-gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # TC-LOGIN-002-01 is left out here only: the demo shop's bot protection can block GitHub
+      # runners (docs/triage-log.md T-005). It still runs locally; run it there before a release.
+      - run: npx playwright test --project=prod --grep-invert "TC-LOGIN-002-01"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: evidence-prod-${{ github.run_id }}
+          path: |
+            evidence/
+            reports/
+          retention-days: 90
+
+  bugs:
+    name: Defective build (expected to find defects)
+    needs: traceability-gate
+    runs-on: ubuntu-latest
+    # Failures here are the point: they are triaged, not gated on.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=bugs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: evidence-bugs-${{ github.run_id }}
+          path: |
+            evidence/
+            reports/
+          retention-days: 90
