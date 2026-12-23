@@ -24,7 +24,10 @@ cases:
     automation:
       spec: tests/api/login/credential-exposure-api.spec.ts
     approval:
-      status: draft
+      status: approved
+      approved_by: CatalinCosminHora
+      approved_at: 2026-12-23T09:50:23.582Z
+      content_sha256: f88dbc096bbec301033128f3218479ad73dadc9162505ca2d0f62bc1239df3b7
 
   - id: TC-LOGIN-009-02
     title: POST /users/register does not echo the password or its hash
@@ -38,4 +41,7 @@ cases:
     automation:
       spec: tests/api/login/credential-exposure-api.spec.ts
     approval:
-      status: draft
+      status: approved
+      approved_by: CatalinCosminHora
+      approved_at: 2026-12-23T09:50:23.582Z
+      content_sha256: 363018d3a2808a98d86ab043b30697187f57ab7b93865db23cf616b6ce70b07d

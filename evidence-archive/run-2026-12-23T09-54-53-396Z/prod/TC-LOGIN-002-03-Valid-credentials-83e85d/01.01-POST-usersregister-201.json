@@ -1,0 +1,47 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.practicesoftwaretesting.com/users/register",
+    "headers": {},
+    "body": {
+      "first_name": "Qa",
+      "last_name": "Autojdfbdg",
+      "dob": "1990-01-01",
+      "phone": "0612345678",
+      "email": "qa.auto.1798019696935136@example.com",
+      "password": "«redacted: 16 chars»",
+      "address": {
+        "street": "Teststraat 1",
+        "city": "Austin",
+        "state": "TX",
+        "country": "US",
+        "postal_code": "12345"
+      }
+    },
+    "sentAt": "2026-12-23T09:54:56.935Z"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "date": "Wed, 23 Dec 2026 09:54:57 GMT"
+    },
+    "body": {
+      "first_name": "Qa",
+      "last_name": "Autojdfbdg",
+      "dob": "1990-01-01",
+      "phone": "0612345678",
+      "email": "qa.auto.1798019696935136@example.com",
+      "id": "01mah56jdkv95hatmadz5p854k",
+      "created_at": "2026-12-23 09:54:57",
+      "address": {
+        "street": "Teststraat 1",
+        "house_number": null,
+        "city": "Austin",
+        "state": "TX",
+        "country": "US",
+        "postal_code": "12345"
+      }
+    }
+  }
+}

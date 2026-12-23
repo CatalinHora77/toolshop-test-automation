@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "runId": "run-2026-12-23T09-54-53-396Z",
+  "testId": "b560b5cef72121e9a88d-3473519668619d7771ec",
+  "title": "TC-LOGIN-003-01 Wrong password for a registered email is rejected",
+  "file": "tests/ui/login/login-invalid-credentials.spec.ts",
+  "testCase": "TC-LOGIN-003-01",
+  "requirements": [
+    "REQ-LOGIN-003"
+  ],
+  "project": "prod",
+  "target": {
+    "name": "prod",
+    "baseURL": "https://practicesoftwaretesting.com",
+    "apiURL": "https://api.practicesoftwaretesting.com"
+  },
+  "browser": "chromium",
+  "git": {
+    "commit": "4f29260",
+    "dirty": true
+  },
+  "startedAt": "2026-12-23T09:54:57.946Z",
+  "status": "passed",
+  "steps": [
+    {
+      "index": 1,
+      "title": "Precondition: register a fresh customer through the API",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:54:59.315Z",
+      "finishedAt": "2026-12-23T09:54:59.797Z",
+      "data": [
+        {
+          "file": "01.01-POST-usersregister-201.json",
+          "sha256": "b68cac0b51c4f5000d2a83809f3fe4c14f7596e237257c188b1e6c962672bf58"
+        }
+      ],
+      "observations": [
+        "customer: qa.auto.1798019699315271@example.com"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Open the login page",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:54:59.798Z",
+      "finishedAt": "2026-12-23T09:55:12.092Z",
+      "url": "https://practicesoftwaretesting.com/auth/login",
+      "screenshot": {
+        "file": "02-Open-the-login-page.png",
+        "sha256": "2b788a66386dca984942fff1ac70ff8a03b451fb24b2f9ae62ffd69ca7e408df"
+      }
+    },
+    {
+      "index": 3,
+      "title": "Enter a registered email with a wrong password, then submit",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:12.094Z",
+      "finishedAt": "2026-12-23T09:55:16.808Z",
+      "observations": [
+        "HTTP 401; messages shown: login-error=\"Invalid email or password\""
+      ],
+      "url": "https://practicesoftwaretesting.com/auth/login",
+      "screenshot": {
+        "file": "03-Enter-a-registered-emai-e17473.png",
+        "sha256": "5ab281b0d7f92dec4f5f3159237af6ed6795b7006935d0a435632659c53305b9"
+      }
+    },
+    {
+      "index": 4,
+      "title": "Verify the user is still on the login page and not signed in",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:16.811Z",
+      "finishedAt": "2026-12-23T09:55:17.629Z",
+      "observations": [
+        "url=https://practicesoftwaretesting.com/auth/login; user menus present: 0"
+      ],
+      "url": "https://practicesoftwaretesting.com/auth/login",
+      "screenshot": {
+        "file": "04-Verify-the-user-is-stil-90b0cc.png",
+        "sha256": "e9e2df36cd7e7e3c24080435332526a4749e7d8d6f014a7914ce3c9c215a2cd8"
+      }
+    }
+  ],
+  "appBuild": "v2.5 | Built 2026-12-22",
+  "finishedAt": "2026-12-23T09:55:21.327Z"
+}

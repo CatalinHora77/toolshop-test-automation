@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "runId": "run-2026-12-23T09-54-53-396Z",
+  "testId": "88306687bee201f81a3b-80a5d3bc9949b36c32d7",
+  "title": "TC-LOGIN-004-03 A successful login resets the failed-attempt counter",
+  "file": "tests/api/login/lockout-api.spec.ts",
+  "testCase": "TC-LOGIN-004-03",
+  "requirements": [
+    "REQ-LOGIN-004"
+  ],
+  "project": "bugs",
+  "target": {
+    "name": "bugs",
+    "baseURL": "https://with-bugs.practicesoftwaretesting.com",
+    "apiURL": "https://api-with-bugs.practicesoftwaretesting.com"
+  },
+  "browser": "chromium",
+  "git": {
+    "commit": "4f29260",
+    "dirty": true
+  },
+  "startedAt": "2026-12-23T09:55:34.129Z",
+  "status": "passed",
+  "steps": [
+    {
+      "index": 1,
+      "title": "Precondition: register a fresh customer through the API",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:34.152Z",
+      "finishedAt": "2026-12-23T09:55:34.492Z",
+      "data": [
+        {
+          "file": "01.01-POST-usersregister-201.json",
+          "sha256": "56408f576c1ea998999b7cbe0deb44fd9b045e86aecf374c9bb072bfc16ea6ed"
+        }
+      ],
+      "observations": [
+        "customer: qa.auto.17980197341535821@example.com"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Two failed attempts (below the threshold)",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:34.494Z",
+      "finishedAt": "2026-12-23T09:55:34.653Z",
+      "data": [
+        {
+          "file": "02.01-POST-userslogin-401.json",
+          "sha256": "25c45598bff37d23c3aa7c8cd513b5c2b4ababc35128780e4976a7953da066b8"
+        },
+        {
+          "file": "02.02-POST-userslogin-401.json",
+          "sha256": "60df50179c81ac101cda8bb6203156fd0b1bb78dcfee1084f9bdac8bce9a12df"
+        }
+      ],
+      "observations": [
+        "statuses=401, 401"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Correct password",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:34.654Z",
+      "finishedAt": "2026-12-23T09:55:34.740Z",
+      "data": [
+        {
+          "file": "03.01-POST-userslogin-200.json",
+          "sha256": "b29278c8b064b6c6a2c83aec0ad2298796fd18654d0bf06671df91ddb4de5b4e"
+        }
+      ],
+      "observations": [
+        "status=200"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Two more failed attempts (4 failures in total, but not consecutive)",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:34.741Z",
+      "finishedAt": "2026-12-23T09:55:34.938Z",
+      "data": [
+        {
+          "file": "04.01-POST-userslogin-401.json",
+          "sha256": "70f8af4bbf287ced50b10e8b6cb0c03f85420bd8219207cca56ac24ca5c03caf"
+        },
+        {
+          "file": "04.02-POST-userslogin-401.json",
+          "sha256": "65bbb9f06cc0ea2106f0cdcd450f0f1499a34c1e2819c34a40b8f2ae15a32b7f"
+        }
+      ],
+      "observations": [
+        "statuses=401, 401"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Correct password again",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:34.939Z",
+      "finishedAt": "2026-12-23T09:55:35.033Z",
+      "data": [
+        {
+          "file": "05.01-POST-userslogin-200.json",
+          "sha256": "a6af3273d4972cbc573a368d41e8b82e96a5a081326353680a38e71e44fe4ec4"
+        }
+      ],
+      "observations": [
+        "status=200"
+      ]
+    }
+  ],
+  "finishedAt": "2026-12-23T09:55:35.067Z"
+}

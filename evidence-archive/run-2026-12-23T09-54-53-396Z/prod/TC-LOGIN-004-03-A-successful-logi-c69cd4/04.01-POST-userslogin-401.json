@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.practicesoftwaretesting.com/users/login",
+    "headers": {},
+    "body": {
+      "email": "qa.auto.17980196961442743@example.com",
+      "password": "«redacted: 15 chars»"
+    },
+    "sentAt": "2026-12-23T09:54:57.440Z"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "date": "Wed, 23 Dec 2026 09:54:57 GMT"
+    },
+    "body": {
+      "error": "Unauthorized"
+    }
+  }
+}

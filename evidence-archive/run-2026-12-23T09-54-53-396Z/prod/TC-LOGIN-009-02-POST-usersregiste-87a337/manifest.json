@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "runId": "run-2026-12-23T09-54-53-396Z",
+  "testId": "21592e8cafef8291fb2e-9c3fc40b84290e75d283",
+  "title": "TC-LOGIN-009-02 POST /users/register does not echo the password or its hash",
+  "file": "tests/api/login/credential-exposure-api.spec.ts",
+  "testCase": "TC-LOGIN-009-02",
+  "requirements": [
+    "REQ-LOGIN-009"
+  ],
+  "project": "prod",
+  "target": {
+    "name": "prod",
+    "baseURL": "https://practicesoftwaretesting.com",
+    "apiURL": "https://api.practicesoftwaretesting.com"
+  },
+  "browser": "chromium",
+  "git": {
+    "commit": "4f29260",
+    "dirty": true
+  },
+  "startedAt": "2026-12-23T09:54:55.115Z",
+  "status": "passed",
+  "steps": [
+    {
+      "index": 1,
+      "title": "Register a fresh user and inspect the fields returned",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:54:55.144Z",
+      "finishedAt": "2026-12-23T09:54:56.005Z",
+      "data": [
+        {
+          "file": "01.01-POST-usersregister-201.json",
+          "sha256": "a8b9f239ffea8543a2e4dab9324c404622b8abcb36c1a519f2c4d50562162dbc"
+        }
+      ],
+      "observations": [
+        "status=201; fields returned: first_name, last_name, dob, phone, email, id, created_at, address",
+        "credential-like fields: (none)"
+      ]
+    }
+  ],
+  "finishedAt": "2026-12-23T09:54:56.015Z"
+}

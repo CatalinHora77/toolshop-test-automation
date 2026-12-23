@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "runId": "run-2026-12-23T09-54-53-396Z",
+  "testId": "88306687bee201f81a3b-74996c1701f9efce449b",
+  "title": "TC-LOGIN-004-01 Fourth attempt after three consecutive failures returns 423 Locked",
+  "file": "tests/api/login/lockout-api.spec.ts",
+  "testCase": "TC-LOGIN-004-01",
+  "requirements": [
+    "REQ-LOGIN-004"
+  ],
+  "project": "bugs",
+  "target": {
+    "name": "bugs",
+    "baseURL": "https://with-bugs.practicesoftwaretesting.com",
+    "apiURL": "https://api-with-bugs.practicesoftwaretesting.com"
+  },
+  "browser": "chromium",
+  "git": {
+    "commit": "4f29260",
+    "dirty": true
+  },
+  "startedAt": "2026-12-23T09:55:32.701Z",
+  "status": "failed",
+  "steps": [
+    {
+      "index": 1,
+      "title": "Precondition: register a fresh customer through the API",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:32.730Z",
+      "finishedAt": "2026-12-23T09:55:33.052Z",
+      "data": [
+        {
+          "file": "01.01-POST-usersregister-201.json",
+          "sha256": "de8107106b8dcb49f7d55b583d5b9aee3c3949a31f0c4fac4ca75d434fb26f2b"
+        }
+      ],
+      "observations": [
+        "customer: qa.auto.1798019732730230@example.com"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Failed attempt 1: wrong password",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:33.054Z",
+      "finishedAt": "2026-12-23T09:55:33.146Z",
+      "data": [
+        {
+          "file": "02.01-POST-userslogin-401.json",
+          "sha256": "a6fdf801765b980fcdc851f59e3d7d57591ee1d120805fb3a33601a515eac40c"
+        }
+      ],
+      "observations": [
+        "status=401"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Failed attempt 2: wrong password",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:33.147Z",
+      "finishedAt": "2026-12-23T09:55:33.228Z",
+      "data": [
+        {
+          "file": "03.01-POST-userslogin-401.json",
+          "sha256": "c6cfae90a2b2030d0caea1ea023cb9a913e622be9e90003ae7e20b53edaf01cb"
+        }
+      ],
+      "observations": [
+        "status=401"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Failed attempt 3: wrong password",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:33.230Z",
+      "finishedAt": "2026-12-23T09:55:33.300Z",
+      "data": [
+        {
+          "file": "04.01-POST-userslogin-401.json",
+          "sha256": "f445b30734b21de117ae43e7dd058826bcceb7aad4283baa505d43f68a17cf86"
+        }
+      ],
+      "observations": [
+        "status=401"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Attempt 4: wrong password",
+      "status": "failed",
+      "startedAt": "2026-12-23T09:55:33.303Z",
+      "finishedAt": "2026-12-23T09:55:33.388Z",
+      "data": [
+        {
+          "file": "05.01-POST-userslogin-401.json",
+          "sha256": "b06550cb17e709d1fbe8253410ac122a291a8c3923b0e4aa0a2b6edebc5782c2"
+        }
+      ],
+      "observations": [
+        "status=401 body={\"error\":\"Unauthorized\"}"
+      ],
+      "error": "expect(received).toBe(expected) // Object.is equality\n\nExpected: 423\nReceived: 401"
+    }
+  ],
+  "finishedAt": "2026-12-23T09:55:33.463Z",
+  "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 423\nReceived: 401",
+  "extraFiles": [
+    {
+      "file": "trace.zip",
+      "sha256": "700fe7944849b1da3ccf74f031db91fb5cd6df7720bee71413ad1cdabf829784"
+    }
+  ]
+}

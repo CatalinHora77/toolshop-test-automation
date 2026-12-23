@@ -1,0 +1,37 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.practicesoftwaretesting.com/users/me",
+    "headers": {
+      "authorization": "«redacted: 402 chars»"
+    },
+    "body": null,
+    "sentAt": "2026-12-23T09:54:56.054Z"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "date": "Wed, 23 Dec 2026 09:54:55 GMT"
+    },
+    "body": {
+      "id": "01mah56grtnp6xjpg1j0hp3rgm",
+      "provider": null,
+      "first_name": "Qa",
+      "last_name": "Autobdefcg",
+      "phone": "0612345678",
+      "dob": "1990-01-01",
+      "email": "qa.auto.1798019695134526@example.com",
+      "totp_enabled": "«redacted: 5 chars»",
+      "created_at": "2026-12-23 09:54:55",
+      "address": {
+        "street": "Teststraat 1",
+        "house_number": null,
+        "city": "Austin",
+        "state": "TX",
+        "country": "US",
+        "postal_code": "12345"
+      }
+    }
+  }
+}

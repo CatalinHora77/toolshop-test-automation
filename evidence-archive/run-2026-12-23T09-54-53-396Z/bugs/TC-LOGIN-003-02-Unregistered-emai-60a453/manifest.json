@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "runId": "run-2026-12-23T09-54-53-396Z",
+  "testId": "b560b5cef72121e9a88d-dbac1f18db89ef42cf97",
+  "title": "TC-LOGIN-003-02 Unregistered email gets the same generic message",
+  "file": "tests/ui/login/login-invalid-credentials.spec.ts",
+  "testCase": "TC-LOGIN-003-02",
+  "requirements": [
+    "REQ-LOGIN-003"
+  ],
+  "project": "bugs",
+  "target": {
+    "name": "bugs",
+    "baseURL": "https://with-bugs.practicesoftwaretesting.com",
+    "apiURL": "https://api-with-bugs.practicesoftwaretesting.com"
+  },
+  "browser": "chromium",
+  "git": {
+    "commit": "4f29260",
+    "dirty": true
+  },
+  "startedAt": "2026-12-23T09:55:35.383Z",
+  "status": "passed",
+  "steps": [
+    {
+      "index": 1,
+      "title": "Open the login page",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:35.875Z",
+      "finishedAt": "2026-12-23T09:55:38.988Z",
+      "url": "https://with-bugs.practicesoftwaretesting.com/#/auth/login",
+      "screenshot": {
+        "file": "01-Open-the-login-page.png",
+        "sha256": "c4d3076829aa59f515f32155fb93c95601dc409edeb96698178896ea63505e01"
+      }
+    },
+    {
+      "index": 2,
+      "title": "Enter an unregistered email with any password, then submit",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:38.989Z",
+      "finishedAt": "2026-12-23T09:55:40.589Z",
+      "observations": [
+        "email used: nobody.1798019735874@example.com; HTTP 401; messages shown: login-error=\"Invalid email or password\""
+      ],
+      "url": "https://with-bugs.practicesoftwaretesting.com/#/auth/login",
+      "screenshot": {
+        "file": "02-Enter-an-unregistered-e-c7b498.png",
+        "sha256": "292e8d4035aae16d7002b52579ad3fd2db9250ba44072322d992f0762716a3e8"
+      }
+    }
+  ],
+  "finishedAt": "2026-12-23T09:55:40.614Z"
+}

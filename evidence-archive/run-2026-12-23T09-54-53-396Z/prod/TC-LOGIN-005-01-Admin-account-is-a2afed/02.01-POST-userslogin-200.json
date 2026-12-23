@@ -1,0 +1,24 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.practicesoftwaretesting.com/users/login",
+    "headers": {},
+    "body": {
+      "email": "admin@practicesoftwaretesting.com",
+      "password": "«redacted: 9 chars»"
+    },
+    "sentAt": "2026-12-23T09:54:57.677Z"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "date": "Wed, 23 Dec 2026 09:54:57 GMT"
+    },
+    "body": {
+      "access_token": "«redacted: 396 chars»",
+      "token_type": "bearer",
+      "expires_in": 300
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "runId": "run-2026-12-23T09-54-53-396Z",
+  "testId": "88306687bee201f81a3b-b3a0b9b30b633a5cd10d",
+  "title": "TC-LOGIN-004-02 A locked account cannot log in even with the correct password",
+  "file": "tests/api/login/lockout-api.spec.ts",
+  "testCase": "TC-LOGIN-004-02",
+  "requirements": [
+    "REQ-LOGIN-004"
+  ],
+  "project": "bugs",
+  "target": {
+    "name": "bugs",
+    "baseURL": "https://with-bugs.practicesoftwaretesting.com",
+    "apiURL": "https://api-with-bugs.practicesoftwaretesting.com"
+  },
+  "browser": "chromium",
+  "git": {
+    "commit": "4f29260",
+    "dirty": true
+  },
+  "startedAt": "2026-12-23T09:55:32.721Z",
+  "status": "failed",
+  "steps": [
+    {
+      "index": 1,
+      "title": "Precondition: register a fresh customer through the API",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:32.749Z",
+      "finishedAt": "2026-12-23T09:55:33.068Z",
+      "data": [
+        {
+          "file": "01.01-POST-usersregister-201.json",
+          "sha256": "5de6a58ce60097a9f7b9b327b64330b02de9cb1200cd7290a6438945930ad0fb"
+        }
+      ],
+      "observations": [
+        "customer: qa.auto.17980197327495652@example.com"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Lock the account with three failed attempts",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:33.071Z",
+      "finishedAt": "2026-12-23T09:55:33.291Z",
+      "data": [
+        {
+          "file": "02.01-POST-userslogin-401.json",
+          "sha256": "c62a01d1a072eed4bb406ad31e366f8f189ac417061db2223ba62876d6a7235b"
+        },
+        {
+          "file": "02.02-POST-userslogin-401.json",
+          "sha256": "cc637e2cdd14932ad713614dbd48f79717d3382f2527526cbbff31d14650cb91"
+        },
+        {
+          "file": "02.03-POST-userslogin-401.json",
+          "sha256": "0b93e96de58075c77970183f423e2baf9e420eb957d7883b3707cfaf66a67830"
+        }
+      ],
+      "observations": [
+        "statuses=401, 401, 401"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Log in with the correct password",
+      "status": "failed",
+      "startedAt": "2026-12-23T09:55:33.292Z",
+      "finishedAt": "2026-12-23T09:55:33.394Z",
+      "data": [
+        {
+          "file": "03.01-POST-userslogin-200.json",
+          "sha256": "8998d84a16e2d5605e798fba9c217a592e7e26336e764552d396515d74924e68"
+        }
+      ],
+      "observations": [
+        "status=200; access_token present: true"
+      ],
+      "error": "expect(received).toBe(expected) // Object.is equality\n\nExpected: 423\nReceived: 200"
+    }
+  ],
+  "finishedAt": "2026-12-23T09:55:33.475Z",
+  "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 423\nReceived: 200",
+  "extraFiles": [
+    {
+      "file": "trace.zip",
+      "sha256": "98d796ee337ff5926beaa7bf36d51e912fb5bbe09ed3c38b4807d5e0e284e174"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "runId": "run-2026-12-23T09-54-53-396Z",
+  "testId": "21592e8cafef8291fb2e-5a962d5925ef9be1627a",
+  "title": "TC-LOGIN-009-02 POST /users/register does not echo the password or its hash",
+  "file": "tests/api/login/credential-exposure-api.spec.ts",
+  "testCase": "TC-LOGIN-009-02",
+  "requirements": [
+    "REQ-LOGIN-009"
+  ],
+  "project": "bugs",
+  "target": {
+    "name": "bugs",
+    "baseURL": "https://with-bugs.practicesoftwaretesting.com",
+    "apiURL": "https://api-with-bugs.practicesoftwaretesting.com"
+  },
+  "browser": "chromium",
+  "git": {
+    "commit": "4f29260",
+    "dirty": true
+  },
+  "startedAt": "2026-12-23T09:55:31.993Z",
+  "status": "failed",
+  "steps": [
+    {
+      "index": 1,
+      "title": "Register a fresh user and inspect the fields returned",
+      "status": "failed",
+      "startedAt": "2026-12-23T09:55:32.024Z",
+      "finishedAt": "2026-12-23T09:55:32.399Z",
+      "data": [
+        {
+          "file": "01.01-POST-usersregister-201.json",
+          "sha256": "737dc5bc94d0111e42b304fff48041aaabf5512234cc779b151635c54d26f660"
+        }
+      ],
+      "observations": [
+        "status=201; fields returned: first_name, last_name, dob, phone, email, password, address, city, state, country, postcode, role, id",
+        "credential-like fields: password"
+      ],
+      "error": "expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 3\n\n- Array []\n+ Array [\n+   \"password\",\n+ ]"
+    }
+  ],
+  "finishedAt": "2026-12-23T09:55:32.464Z",
+  "error": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 3\n\n- Array []\n+ Array [\n+   \"password\",\n+ ]",
+  "extraFiles": [
+    {
+      "file": "trace.zip",
+      "sha256": "2610021f316da8515d0b871778c7af68294f6718c5f04be30e54fad355d86d25"
+    }
+  ]
+}

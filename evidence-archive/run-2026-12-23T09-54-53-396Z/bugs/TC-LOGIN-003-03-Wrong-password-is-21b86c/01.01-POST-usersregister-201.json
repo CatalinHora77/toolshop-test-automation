@@ -1,0 +1,43 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api-with-bugs.practicesoftwaretesting.com/users/register",
+    "headers": {},
+    "body": {
+      "first_name": "Qa",
+      "last_name": "Autochfdff",
+      "dob": "1990-01-01",
+      "phone": "0612345678",
+      "email": "qa.auto.17980197351275355@example.com",
+      "password": "«redacted: 16 chars»",
+      "address": "Teststraat 1",
+      "city": "Austin",
+      "state": "TX",
+      "country": "US",
+      "postcode": "12345"
+    },
+    "sentAt": "2026-12-23T09:55:35.127Z"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "date": "Wed, 23 Dec 2026 09:55:35 GMT"
+    },
+    "body": {
+      "first_name": "Qa",
+      "last_name": "Autochfdff",
+      "dob": "1990-01-01",
+      "phone": 612345678,
+      "email": "qa.auto.17980197351275355@example.com",
+      "password": "«redacted: 64 chars»",
+      "address": "Teststraat 1",
+      "city": "Austin",
+      "state": "TX",
+      "country": "US",
+      "postcode": 12345,
+      "role": "user",
+      "id": 13
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "runId": "run-2026-12-23T09-54-53-396Z",
+  "testId": "8a10b945e186f47078b5-ef24b5f551b21f5e165b",
+  "title": "TC-LOGIN-001-02 Malformed email is rejected [missing-local-part]",
+  "file": "tests/ui/login/login-validation.spec.ts",
+  "testCase": "TC-LOGIN-001-02",
+  "requirements": [
+    "REQ-LOGIN-001"
+  ],
+  "project": "prod",
+  "target": {
+    "name": "prod",
+    "baseURL": "https://practicesoftwaretesting.com",
+    "apiURL": "https://api.practicesoftwaretesting.com"
+  },
+  "browser": "chromium",
+  "git": {
+    "commit": "4f29260",
+    "dirty": true
+  },
+  "startedAt": "2026-12-23T09:55:27.017Z",
+  "status": "passed",
+  "steps": [
+    {
+      "index": 1,
+      "title": "Open the login page",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:27.191Z",
+      "finishedAt": "2026-12-23T09:55:28.932Z",
+      "url": "https://practicesoftwaretesting.com/auth/login",
+      "screenshot": {
+        "file": "01-Open-the-login-page.png",
+        "sha256": "33619024a3ddefd04710542808da791a22536030985d445b9423088a701e6f16"
+      }
+    },
+    {
+      "index": 2,
+      "title": "Enter malformed email \"@example.com\" and a non-empty password, then submit",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:28.938Z",
+      "finishedAt": "2026-12-23T09:55:29.640Z",
+      "observations": [
+        "messages shown: email-error=\"Email format is invalid\"",
+        "login requests sent to the server: 0"
+      ],
+      "url": "https://practicesoftwaretesting.com/auth/login",
+      "screenshot": {
+        "file": "02-Enter-malformed-email-e-331fbd.png",
+        "sha256": "a45a0799f65aaa28da5852752c02d505bd6c7c20242b9fbda291b40945e11f58"
+      }
+    }
+  ],
+  "appBuild": "v2.5 | Built 2026-12-22",
+  "finishedAt": "2026-12-23T09:55:29.761Z"
+}

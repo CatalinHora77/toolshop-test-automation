@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "runId": "run-2026-12-23T09-54-53-396Z",
+  "testId": "44ce176cfc7ff87da089-2f20b4cd9043250d936e",
+  "title": "TC-LOGIN-003-03 Wrong password is rejected with 401 and no token",
+  "file": "tests/api/login/login-api.spec.ts",
+  "testCase": "TC-LOGIN-003-03",
+  "requirements": [
+    "REQ-LOGIN-003"
+  ],
+  "project": "prod",
+  "target": {
+    "name": "prod",
+    "baseURL": "https://practicesoftwaretesting.com",
+    "apiURL": "https://api.practicesoftwaretesting.com"
+  },
+  "browser": "chromium",
+  "git": {
+    "commit": "4f29260",
+    "dirty": true
+  },
+  "startedAt": "2026-12-23T09:54:57.067Z",
+  "status": "passed",
+  "steps": [
+    {
+      "index": 1,
+      "title": "Precondition: register a fresh customer through the API",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:54:57.073Z",
+      "finishedAt": "2026-12-23T09:54:57.571Z",
+      "data": [
+        {
+          "file": "01.01-POST-usersregister-201.json",
+          "sha256": "f9f2caec7a03b7cf70664b1c2ef04ce5f2e9f4d67bed8f39b03c58cae9ba2182"
+        }
+      ],
+      "observations": [
+        "customer: qa.auto.17980196970735262@example.com"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "POST /users/login with a registered email and a wrong password",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:54:57.572Z",
+      "finishedAt": "2026-12-23T09:54:57.876Z",
+      "data": [
+        {
+          "file": "02.01-POST-userslogin-401.json",
+          "sha256": "9326cf646019386bb5f19629bbfacb48e8eda02af7311acc05a5a0396c1ed240"
+        }
+      ],
+      "observations": [
+        "status=401; access_token present: false"
+      ]
+    }
+  ],
+  "finishedAt": "2026-12-23T09:54:57.881Z"
+}

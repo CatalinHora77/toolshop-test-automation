@@ -24,4 +24,7 @@ cases:
     automation:
       spec: tests/api/login/lockout-api.spec.ts
     approval:
-      status: draft
+      status: approved
+      approved_by: CatalinCosminHora
+      approved_at: 2026-12-23T09:50:14.450Z
+      content_sha256: fd5f3cf0ddd460c0440f6f841575b69d8bb1c16581e3463a549d5da269f8c417

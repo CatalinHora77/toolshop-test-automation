@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "runId": "run-2026-12-23T09-54-53-396Z",
+  "testId": "88306687bee201f81a3b-08fb4d1702bbec88ee57",
+  "title": "TC-LOGIN-004-02 A locked account cannot log in even with the correct password",
+  "file": "tests/api/login/lockout-api.spec.ts",
+  "testCase": "TC-LOGIN-004-02",
+  "requirements": [
+    "REQ-LOGIN-004"
+  ],
+  "project": "prod",
+  "target": {
+    "name": "prod",
+    "baseURL": "https://practicesoftwaretesting.com",
+    "apiURL": "https://api.practicesoftwaretesting.com"
+  },
+  "browser": "chromium",
+  "git": {
+    "commit": "4f29260",
+    "dirty": true
+  },
+  "startedAt": "2026-12-23T09:54:55.116Z",
+  "status": "passed",
+  "steps": [
+    {
+      "index": 1,
+      "title": "Precondition: register a fresh customer through the API",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:54:55.141Z",
+      "finishedAt": "2026-12-23T09:54:55.905Z",
+      "data": [
+        {
+          "file": "01.01-POST-usersregister-201.json",
+          "sha256": "6fcb935b0ba50628767aee780af90bfa236b0dcb7991270fc4d8e1bfef919e96"
+        }
+      ],
+      "observations": [
+        "customer: qa.auto.17980196951419691@example.com"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Lock the account with three failed attempts",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:54:55.907Z",
+      "finishedAt": "2026-12-23T09:54:56.781Z",
+      "data": [
+        {
+          "file": "02.01-POST-userslogin-401.json",
+          "sha256": "104d63a98b91bfec054e4da170488a9481248fd2addbe6fd5803cda818dc6790"
+        },
+        {
+          "file": "02.02-POST-userslogin-401.json",
+          "sha256": "08d39758ff89c496e9a80b7178d82c8865610bc9f3118e9de75f6f0a6d52bb14"
+        },
+        {
+          "file": "02.03-POST-userslogin-401.json",
+          "sha256": "2cd5a3516ada0c17ab17b040440170b8bf1c66698f0544e26d279708f571dd61"
+        }
+      ],
+      "observations": [
+        "statuses=401, 401, 401"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Log in with the correct password",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:54:56.783Z",
+      "finishedAt": "2026-12-23T09:54:56.959Z",
+      "data": [
+        {
+          "file": "03.01-POST-userslogin-423.json",
+          "sha256": "79657ba7dd7c5b8884ac868e8cc780ac20cecadf0b673cafc140dcef5bf364bf"
+        }
+      ],
+      "observations": [
+        "status=423; access_token present: false"
+      ]
+    }
+  ],
+  "finishedAt": "2026-12-23T09:54:56.967Z"
+}

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "runId": "run-2026-12-23T09-54-53-396Z",
+  "testId": "b560b5cef72121e9a88d-6ed2f8c6a70e91d61379",
+  "title": "TC-LOGIN-003-02 Unregistered email gets the same generic message",
+  "file": "tests/ui/login/login-invalid-credentials.spec.ts",
+  "testCase": "TC-LOGIN-003-02",
+  "requirements": [
+    "REQ-LOGIN-003"
+  ],
+  "project": "prod",
+  "target": {
+    "name": "prod",
+    "baseURL": "https://practicesoftwaretesting.com",
+    "apiURL": "https://api.practicesoftwaretesting.com"
+  },
+  "browser": "chromium",
+  "git": {
+    "commit": "4f29260",
+    "dirty": true
+  },
+  "startedAt": "2026-12-23T09:54:58.000Z",
+  "status": "passed",
+  "steps": [
+    {
+      "index": 1,
+      "title": "Open the login page",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:54:59.301Z",
+      "finishedAt": "2026-12-23T09:55:12.552Z",
+      "url": "https://practicesoftwaretesting.com/auth/login",
+      "screenshot": {
+        "file": "01-Open-the-login-page.png",
+        "sha256": "62619abf4ffd77600f5bed0d79c09fb9062069ae888e7453ee462b83ad5b9b00"
+      }
+    },
+    {
+      "index": 2,
+      "title": "Enter an unregistered email with any password, then submit",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:12.559Z",
+      "finishedAt": "2026-12-23T09:55:17.021Z",
+      "observations": [
+        "email used: nobody.1798019699300@example.com; HTTP 401; messages shown: login-error=\"Invalid email or password\""
+      ],
+      "url": "https://practicesoftwaretesting.com/auth/login",
+      "screenshot": {
+        "file": "02-Enter-an-unregistered-e-c7b498.png",
+        "sha256": "eb00503083a8e775be7eabc789abb5fcfb08b5fcb0fa750fde7af9b3e10e87e3"
+      }
+    }
+  ],
+  "appBuild": "v2.5 | Built 2026-12-22",
+  "finishedAt": "2026-12-23T09:55:21.019Z"
+}

@@ -26,7 +26,10 @@ cases:
     automation:
       spec: tests/ui/login/login-validation.spec.ts
     approval:
-      status: draft
+      status: approved
+      approved_by: CatalinCosminHora
+      approved_at: 2026-12-23T09:49:24.902Z
+      content_sha256: 645cb2054c4231bd233d792efe72461a01b0632d4b783ddd2e1534b2ecd97c7b
 
   - id: TC-LOGIN-001-02
     title: Malformed email is rejected
@@ -46,7 +49,10 @@ cases:
     automation:
       spec: tests/ui/login/login-validation.spec.ts
     approval:
-      status: draft
+      status: approved
+      approved_by: CatalinCosminHora
+      approved_at: 2026-12-23T09:49:24.902Z
+      content_sha256: e00addf0dab5eed9d04f37f77b13d95894b8f83574fdd87080a88168695f157b
 
   - id: TC-LOGIN-001-03
     title: Valid email with empty password shows only the password error
@@ -62,4 +68,7 @@ cases:
     automation:
       spec: tests/ui/login/login-validation.spec.ts
     approval:
-      status: draft
+      status: approved
+      approved_by: CatalinCosminHora
+      approved_at: 2026-12-23T09:49:24.902Z
+      content_sha256: 3f32b12db24b667b0de694b6cce967101c2ae4ce89c674e79ca05481e6713efb

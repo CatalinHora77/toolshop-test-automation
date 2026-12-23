@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "runId": "run-2026-12-23T09-54-53-396Z",
+  "testId": "f47e042badac972086b8-5881f819ec1bfc8ee27f",
+  "title": "TC-LOGIN-002-01 Customer is redirected to My account after login",
+  "file": "tests/ui/login/login-success.spec.ts",
+  "testCase": "TC-LOGIN-002-01",
+  "requirements": [
+    "REQ-LOGIN-002"
+  ],
+  "project": "prod",
+  "target": {
+    "name": "prod",
+    "baseURL": "https://practicesoftwaretesting.com",
+    "apiURL": "https://api.practicesoftwaretesting.com"
+  },
+  "browser": "chromium",
+  "git": {
+    "commit": "4f29260",
+    "dirty": true
+  },
+  "startedAt": "2026-12-23T09:54:58.755Z",
+  "status": "passed",
+  "steps": [
+    {
+      "index": 1,
+      "title": "Precondition: register a fresh customer through the API",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:54:59.550Z",
+      "finishedAt": "2026-12-23T09:55:00.067Z",
+      "data": [
+        {
+          "file": "01.01-POST-usersregister-201.json",
+          "sha256": "440b8295c5f8e0f0c743cfec4af9b7f49b3dd22e62243f5040f616319e79208f"
+        }
+      ],
+      "observations": [
+        "customer: qa.auto.17980196995506845@example.com"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Open the login page",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:00.069Z",
+      "finishedAt": "2026-12-23T09:55:11.544Z",
+      "url": "https://practicesoftwaretesting.com/auth/login",
+      "screenshot": {
+        "file": "02-Open-the-login-page.png",
+        "sha256": "ecd278494b4da7ae0e6b8c3f0acb0e015edd7574675e661f5ce1b86826adb153"
+      }
+    },
+    {
+      "index": 3,
+      "title": "Enter the customer email and password, then submit",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:11.545Z",
+      "finishedAt": "2026-12-23T09:55:17.161Z",
+      "url": "https://practicesoftwaretesting.com/account",
+      "screenshot": {
+        "file": "03-Enter-the-customer-emai-dc0849.png",
+        "sha256": "b657fc5d7c1dcd00be8f9b316e9e3deeb2a5af00f3b840781e0cee04a829ab6a"
+      }
+    },
+    {
+      "index": 4,
+      "title": "Verify the My account page is shown with the customer name in the navigation",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:17.163Z",
+      "finishedAt": "2026-12-23T09:55:17.599Z",
+      "observations": [
+        "page title=\"My account\"",
+        "user menu=\"Qa Autofagief\", expected to contain \"Qa Autofagief\""
+      ],
+      "url": "https://practicesoftwaretesting.com/account",
+      "screenshot": {
+        "file": "04-Verify-the-My-account-p-47499e.png",
+        "sha256": "c5d258d09dfc2a2507ae28522a9a47ba3f8245e70d75ea71b0b16e99812afee7"
+      }
+    }
+  ],
+  "appBuild": "v2.5 | Built 2026-12-22",
+  "finishedAt": "2026-12-23T09:55:20.842Z"
+}

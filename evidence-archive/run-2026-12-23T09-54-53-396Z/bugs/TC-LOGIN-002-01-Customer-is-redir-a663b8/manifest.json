@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "runId": "run-2026-12-23T09-54-53-396Z",
+  "testId": "f47e042badac972086b8-dc8f0d53a8e7ba99a927",
+  "title": "TC-LOGIN-002-01 Customer is redirected to My account after login",
+  "file": "tests/ui/login/login-success.spec.ts",
+  "testCase": "TC-LOGIN-002-01",
+  "requirements": [
+    "REQ-LOGIN-002"
+  ],
+  "project": "bugs",
+  "target": {
+    "name": "bugs",
+    "baseURL": "https://with-bugs.practicesoftwaretesting.com",
+    "apiURL": "https://api-with-bugs.practicesoftwaretesting.com"
+  },
+  "browser": "chromium",
+  "git": {
+    "commit": "4f29260",
+    "dirty": true
+  },
+  "startedAt": "2026-12-23T09:55:36.001Z",
+  "status": "failed",
+  "steps": [
+    {
+      "index": 1,
+      "title": "Precondition: register a fresh customer through the API",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:36.538Z",
+      "finishedAt": "2026-12-23T09:55:36.844Z",
+      "data": [
+        {
+          "file": "01.01-POST-usersregister-201.json",
+          "sha256": "74534a3969c7baddf4aa765d3a13db0df89a91164412c8faeba4ebadd560b0a1"
+        }
+      ],
+      "observations": [
+        "customer: qa.auto.17980197365382657@example.com"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Open the login page",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:36.846Z",
+      "finishedAt": "2026-12-23T09:55:39.160Z",
+      "url": "https://with-bugs.practicesoftwaretesting.com/#/auth/login",
+      "screenshot": {
+        "file": "02-Open-the-login-page.png",
+        "sha256": "c4d3076829aa59f515f32155fb93c95601dc409edeb96698178896ea63505e01"
+      }
+    },
+    {
+      "index": 3,
+      "title": "Enter the customer email and password, then submit",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:39.161Z",
+      "finishedAt": "2026-12-23T09:55:40.671Z",
+      "url": "https://with-bugs.practicesoftwaretesting.com/#/account",
+      "screenshot": {
+        "file": "03-Enter-the-customer-emai-dc0849.png",
+        "sha256": "8457bb5e39f731776234c73cd96b4ff776b097bfbeca95b632dd7da9c5fbb50b"
+      }
+    },
+    {
+      "index": 4,
+      "title": "Verify the My account page is shown with the customer name in the navigation",
+      "status": "failed",
+      "startedAt": "2026-12-23T09:55:40.672Z",
+      "finishedAt": "2026-12-23T09:55:51.786Z",
+      "observations": [
+        "page title=\"My account\"",
+        "user menu=\"User Data not found\", expected to contain \"Qa Autodicgfh\""
+      ],
+      "error": "expect(locator).toContainText(expected) failed\n\nLocator: locator('[data-test=\"nav-menu\"], [data-test=\"nav-user-menu\"]')\nExpected substring: \"Qa Autodicgfh\"\nReceived string:    \" User Data not found \"\nTimeout: 10000ms\n\nCall log:\n  - Expect \"toContainText\" locator('[data-test=\"nav-menu\"], [data-test=\"nav-user-menu\"]') with timeout 10000ms\n  - waiting for locator('[data-test=\"nav-menu\"], [data-test=\"nav-user-menu\"]')\n    23 × locator resolved to <a href=\"#\" role=\"button\" id=\"user-menu\" aria-expanded=\"false\" data-test=\"nav-user-menu\" data-bs-toggle=\"dropdown\" _ngcontent-ng-c2781432996=\"\" class=\"nav-link dropdown-toggle\"> User Data not found </a>\n       - unexpected value \" User Data not found \"\n",
+      "url": "https://with-bugs.practicesoftwaretesting.com/#/account",
+      "screenshot": {
+        "file": "04-Verify-the-My-account-p-47499e.png",
+        "sha256": "d327393f954585cbb93c5a5e8ff4056dccdfec453060439fea00c740534f79b9"
+      }
+    }
+  ],
+  "finishedAt": "2026-12-23T09:55:51.921Z",
+  "error": "Error: expect(locator).toContainText(expected) failed\n\nLocator: locator('[data-test=\"nav-menu\"], [data-test=\"nav-user-menu\"]')\nExpected substring: \"Qa Autodicgfh\"\nReceived string:    \" User Data not found \"\nTimeout: 10000ms\n\nCall log:\n  - Expect \"toContainText\" locator('[data-test=\"nav-menu\"], [data-test=\"nav-user-menu\"]') with timeout 10000ms\n  - waiting for locator('[data-test=\"nav-menu\"], [data-test=\"nav-user-menu\"]')\n    23 × locator resolved to <a href=\"#\" role=\"button\" id=\"user-menu\" aria-expanded=\"false\" data-test=\"nav-user-menu\" data-bs-toggle=\"dropdown\" _ngcontent-ng-c2781432996=\"\" class=\"nav-link dropdown-toggle\"> User Data not found </a>\n       - unexpected value \" User Data not found \"\n",
+  "extraFiles": [
+    {
+      "file": "trace.zip",
+      "sha256": "1c01c8c3379546be40fd57288226cfa54e3ebbcc5d3959fbfe1b7eefa1899fc1"
+    }
+  ]
+}

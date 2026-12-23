@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Evidence run-2026-12-23T09-54-53-396Z</title>
+<style>
+body{font:14px/1.45 system-ui,sans-serif;margin:24px auto;color:#1d1d1f;max-width:1400px;padding:0 16px}
+h1{margin:0 0 4px}.meta{color:#555;margin-bottom:24px}
+.test{border:1px solid #ddd;border-left:6px solid #2e7d32;border-radius:6px;padding:12px 16px;margin:0 0 20px}
+.test.fail{border-left-color:#c62828}.badge{font-size:12px;padding:2px 8px;border-radius:10px}
+.pass .badge{background:#e8f5e9;color:#2e7d32}.fail .badge{background:#ffebee;color:#c62828}
+table{border-collapse:collapse;width:100%}td,th{border-top:1px solid #eee;padding:6px;vertical-align:top;text-align:left}
+td img{max-width:360px;border:1px solid #ccc}tr.failed td.st{color:#c62828;font-weight:600}tr.passed td.st{color:#2e7d32}
+.obs{background:#f5f7ff;padding:2px 6px;margin-top:4px;border-radius:4px}pre.err{background:#fff4f4;padding:8px;white-space:pre-wrap;font-size:12px}
+</style></head><body>
+<h1>Evidence for run-2026-12-23T09-54-53-396Z</h1>
+<div class="meta">2026-12-23T09:54:53.834Z → 2026-12-23T09:56:11.895Z · code 4f29260 (uncommitted changes) ·
+passed: 25, failed: 11</div>
+
+      <section class="test fail">
+        <h2>TC-LOGIN-001-01 Empty form shows required-field errors <span class="badge">FAILED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-001</b> · test case <b>TC-LOGIN-001-01</b> ·
+           env <b>bugs</b> (https://with-bugs.practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/ui/login/login-validation.spec.ts</code></p>
+        <pre class="err">Error: expect(locator).toHaveText(expected) failed
+
+Locator: locator(&#39;[data-test=&quot;email-error&quot;]&#39;)
+Expected: &quot;Email is required&quot;
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toHaveText&quot; locator(&#39;[data-test=&quot;email-error&quot;]&#39;) with timeout 10000ms
+  - waiting for locator(&#39;[data-test=&quot;email-error&quot;]&#39;)
+</pre>
+        <p>Playwright files: <a href="bugs/TC-LOGIN-001-01-Empty-form-shows-3c0b3f/trace.zip">trace.zip</a></p>
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Open the login page</b><br><small>2026-12-23T09:55:42.148Z · https://with-bugs.practicesoftwaretesting.com/#/auth/login</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="bugs/TC-LOGIN-001-01-Empty-form-shows-3c0b3f/01-Open-the-login-page.png"><img loading="lazy" src="bugs/TC-LOGIN-001-01-Empty-form-shows-3c0b3f/01-Open-the-login-page.png" alt="step 1"></a></td>
+        </tr>
+        <tr class="failed">
+          <td>2</td>
+          <td><b>Submit the form without entering email or password</b><br><small>2026-12-23T09:55:44.308Z · https://with-bugs.practicesoftwaretesting.com/#/auth/login</small>
+            <div class="obs">Observed: messages shown: login-error=&quot;Invalid email or password&quot;</div><div class="obs">Observed: login requests sent to the server: 1</div>
+            <pre class="err">expect(locator).toHaveText(expected) failed
+
+Locator: locator(&#39;[data-test=&quot;email-error&quot;]&#39;)
+Expected: &quot;Email is required&quot;
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toHaveText&quot; locator(&#39;[data-test=&quot;email-error&quot;]&#39;) with timeout 10000ms
+  - waiting for locator(&#39;[data-test=&quot;email-error&quot;]&#39;)
+</pre>
+            
+          </td>
+          <td class="st">FAILED</td>
+          <td><a href="bugs/TC-LOGIN-001-01-Empty-form-shows-3c0b3f/02-Submit-the-form-without-f6fb5e.png"><img loading="lazy" src="bugs/TC-LOGIN-001-01-Empty-form-shows-3c0b3f/02-Submit-the-form-without-f6fb5e.png" alt="step 2"></a></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-001-01 Empty form shows required-field errors <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-001</b> · test case <b>TC-LOGIN-001-01</b> ·
+           env <b>prod</b> (https://practicesoftwaretesting.com) · chromium · app v2.5 | Built 2026-12-22 ·
+           code <code>4f29260</code> · spec <code>tests/ui/login/login-validation.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Open the login page</b><br><small>2026-12-23T09:55:21.511Z · https://practicesoftwaretesting.com/auth/login</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-001-01-Empty-form-shows-3c0b3f/01-Open-the-login-page.png"><img loading="lazy" src="prod/TC-LOGIN-001-01-Empty-form-shows-3c0b3f/01-Open-the-login-page.png" alt="step 1"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Submit the form without entering email or password</b><br><small>2026-12-23T09:55:23.632Z · https://practicesoftwaretesting.com/auth/login</small>
+            <div class="obs">Observed: messages shown: email-error=&quot;Email is required&quot;, password-error=&quot;Password is required&quot;</div><div class="obs">Observed: login requests sent to the server: 0</div>
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-001-01-Empty-form-shows-3c0b3f/02-Submit-the-form-without-f6fb5e.png"><img loading="lazy" src="prod/TC-LOGIN-001-01-Empty-form-shows-3c0b3f/02-Submit-the-form-without-f6fb5e.png" alt="step 2"></a></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test fail">
+        <h2>TC-LOGIN-001-02 Malformed email is rejected [missing-domain] <span class="badge">FAILED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-001</b> · test case <b>TC-LOGIN-001-02</b> ·
+           env <b>bugs</b> (https://with-bugs.practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/ui/login/login-validation.spec.ts</code></p>
+        <pre class="err">Error: expect(locator).toHaveText(expected) failed
+
+Locator: locator(&#39;[data-test=&quot;email-error&quot;]&#39;)
+Expected: &quot;Email format is invalid&quot;
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toHaveText&quot; locator(&#39;[data-test=&quot;email-error&quot;]&#39;) with timeout 10000ms
+  - waiting for locator(&#39;[data-test=&quot;email-error&quot;]&#39;)
+</pre>
+        <p>Playwright files: <a href="bugs/TC-LOGIN-001-02-Malformed-email-i-b1919d/trace.zip">trace.zip</a></p>
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Open the login page</b><br><small>2026-12-23T09:55:53.032Z · https://with-bugs.practicesoftwaretesting.com/#/auth/login</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="bugs/TC-LOGIN-001-02-Malformed-email-i-b1919d/01-Open-the-login-page.png"><img loading="lazy" src="bugs/TC-LOGIN-001-02-Malformed-email-i-b1919d/01-Open-the-login-page.png" alt="step 1"></a></td>
+        </tr>
+        <tr class="failed">
+          <td>2</td>
+          <td><b>Enter malformed email &quot;jane.doe@&quot; and a non-empty password, then submit</b><br><small>2026-12-23T09:55:54.828Z · https://with-bugs.practicesoftwaretesting.com/#/auth/login</small>
+            <div class="obs">Observed: messages shown: login-error=&quot;Invalid email or password&quot;</div><div class="obs">Observed: login requests sent to the server: 1</div>
+            <pre class="err">expect(locator).toHaveText(expected) failed
+
+Locator: locator(&#39;[data-test=&quot;email-error&quot;]&#39;)
+Expected: &quot;Email format is invalid&quot;
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toHaveText&quot; locator(&#39;[data-test=&quot;email-error&quot;]&#39;) with timeout 10000ms
+  - waiting for locator(&#39;[data-test=&quot;email-error&quot;]&#39;)
+</pre>
+            
+          </td>
+          <td class="st">FAILED</td>
+          <td><a href="bugs/TC-LOGIN-001-02-Malformed-email-i-b1919d/02-Enter-malformed-email-j-567d45.png"><img loading="lazy" src="bugs/TC-LOGIN-001-02-Malformed-email-i-b1919d/02-Enter-malformed-email-j-567d45.png" alt="step 2"></a></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test fail">
+        <h2>TC-LOGIN-001-02 Malformed email is rejected [missing-local-part] <span class="badge">FAILED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-001</b> · test case <b>TC-LOGIN-001-02</b> ·
+           env <b>bugs</b> (https://with-bugs.practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/ui/login/login-validation.spec.ts</code></p>
+        <pre class="err">Error: expect(locator).toHaveText(expected) failed
+
+Locator: locator(&#39;[data-test=&quot;email-error&quot;]&#39;)
+Expected: &quot;Email format is invalid&quot;
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toHaveText&quot; locator(&#39;[data-test=&quot;email-error&quot;]&#39;) with timeout 10000ms
+  - waiting for locator(&#39;[data-test=&quot;email-error&quot;]&#39;)
+</pre>
+        <p>Playwright files: <a href="bugs/TC-LOGIN-001-02-Malformed-email-i-8f65ae/trace.zip">trace.zip</a></p>
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Open the login page</b><br><small>2026-12-23T09:55:56.810Z · https://with-bugs.practicesoftwaretesting.com/#/auth/login</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="bugs/TC-LOGIN-001-02-Malformed-email-i-8f65ae/01-Open-the-login-page.png"><img loading="lazy" src="bugs/TC-LOGIN-001-02-Malformed-email-i-8f65ae/01-Open-the-login-page.png" alt="step 1"></a></td>
+        </tr>
+        <tr class="failed">
+          <td>2</td>
+          <td><b>Enter malformed email &quot;@example.com&quot; and a non-empty password, then submit</b><br><small>2026-12-23T09:55:59.241Z · https://with-bugs.practicesoftwaretesting.com/#/auth/login</small>
+            <div class="obs">Observed: messages shown: login-error=&quot;Invalid email or password&quot;</div><div class="obs">Observed: login requests sent to the server: 1</div>
+            <pre class="err">expect(locator).toHaveText(expected) failed
+
+Locator: locator(&#39;[data-test=&quot;email-error&quot;]&#39;)
+Expected: &quot;Email format is invalid&quot;
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toHaveText&quot; locator(&#39;[data-test=&quot;email-error&quot;]&#39;) with timeout 10000ms
+  - waiting for locator(&#39;[data-test=&quot;email-error&quot;]&#39;)
+</pre>
+            
+          </td>
+          <td class="st">FAILED</td>
+          <td><a href="bugs/TC-LOGIN-001-02-Malformed-email-i-8f65ae/02-Enter-malformed-email-e-331fbd.png"><img loading="lazy" src="bugs/TC-LOGIN-001-02-Malformed-email-i-8f65ae/02-Enter-malformed-email-e-331fbd.png" alt="step 2"></a></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test fail">
+        <h2>TC-LOGIN-001-02 Malformed email is rejected [no-at-sign] <span class="badge">FAILED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-001</b> · test case <b>TC-LOGIN-001-02</b> ·
+           env <b>bugs</b> (https://with-bugs.practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/ui/login/login-validation.spec.ts</code></p>
+        <pre class="err">Error: expect(locator).toHaveText(expected) failed
+
+Locator: locator(&#39;[data-test=&quot;email-error&quot;]&#39;)
+Expected: &quot;Email format is invalid&quot;
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toHaveText&quot; locator(&#39;[data-test=&quot;email-error&quot;]&#39;) with timeout 10000ms
+  - waiting for locator(&#39;[data-test=&quot;email-error&quot;]&#39;)
+</pre>
+        <p>Playwright files: <a href="bugs/TC-LOGIN-001-02-Malformed-email-i-031437/trace.zip">trace.zip</a></p>
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Open the login page</b><br><small>2026-12-23T09:55:45.602Z · https://with-bugs.practicesoftwaretesting.com/#/auth/login</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="bugs/TC-LOGIN-001-02-Malformed-email-i-031437/01-Open-the-login-page.png"><img loading="lazy" src="bugs/TC-LOGIN-001-02-Malformed-email-i-031437/01-Open-the-login-page.png" alt="step 1"></a></td>
+        </tr>
+        <tr class="failed">
+          <td>2</td>
+          <td><b>Enter malformed email &quot;plainaddress&quot; and a non-empty password, then submit</b><br><small>2026-12-23T09:55:47.540Z · https://with-bugs.practicesoftwaretesting.com/#/auth/login</small>
+            <div class="obs">Observed: messages shown: login-error=&quot;Invalid email or password&quot;</div><div class="obs">Observed: login requests sent to the server: 1</div>
+            <pre class="err">expect(locator).toHaveText(expected) failed
+
+Locator: locator(&#39;[data-test=&quot;email-error&quot;]&#39;)
+Expected: &quot;Email format is invalid&quot;
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toHaveText&quot; locator(&#39;[data-test=&quot;email-error&quot;]&#39;) with timeout 10000ms
+  - waiting for locator(&#39;[data-test=&quot;email-error&quot;]&#39;)
+</pre>
+            
+          </td>
+          <td class="st">FAILED</td>
+          <td><a href="bugs/TC-LOGIN-001-02-Malformed-email-i-031437/02-Enter-malformed-email-p-9569fe.png"><img loading="lazy" src="bugs/TC-LOGIN-001-02-Malformed-email-i-031437/02-Enter-malformed-email-p-9569fe.png" alt="step 2"></a></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-001-02 Malformed email is rejected [missing-domain] <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-001</b> · test case <b>TC-LOGIN-001-02</b> ·
+           env <b>prod</b> (https://practicesoftwaretesting.com) · chromium · app v2.5 | Built 2026-12-22 ·
+           code <code>4f29260</code> · spec <code>tests/ui/login/login-validation.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Open the login page</b><br><small>2026-12-23T09:55:24.972Z · https://practicesoftwaretesting.com/auth/login</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-001-02-Malformed-email-i-b1919d/01-Open-the-login-page.png"><img loading="lazy" src="prod/TC-LOGIN-001-02-Malformed-email-i-b1919d/01-Open-the-login-page.png" alt="step 1"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Enter malformed email &quot;jane.doe@&quot; and a non-empty password, then submit</b><br><small>2026-12-23T09:55:27.481Z · https://practicesoftwaretesting.com/auth/login</small>
+            <div class="obs">Observed: messages shown: email-error=&quot;Email format is invalid&quot;</div><div class="obs">Observed: login requests sent to the server: 0</div>
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-001-02-Malformed-email-i-b1919d/02-Enter-malformed-email-j-567d45.png"><img loading="lazy" src="prod/TC-LOGIN-001-02-Malformed-email-i-b1919d/02-Enter-malformed-email-j-567d45.png" alt="step 2"></a></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-001-02 Malformed email is rejected [missing-local-part] <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-001</b> · test case <b>TC-LOGIN-001-02</b> ·
+           env <b>prod</b> (https://practicesoftwaretesting.com) · chromium · app v2.5 | Built 2026-12-22 ·
+           code <code>4f29260</code> · spec <code>tests/ui/login/login-validation.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Open the login page</b><br><small>2026-12-23T09:55:27.191Z · https://practicesoftwaretesting.com/auth/login</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-001-02-Malformed-email-i-8f65ae/01-Open-the-login-page.png"><img loading="lazy" src="prod/TC-LOGIN-001-02-Malformed-email-i-8f65ae/01-Open-the-login-page.png" alt="step 1"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Enter malformed email &quot;@example.com&quot; and a non-empty password, then submit</b><br><small>2026-12-23T09:55:28.938Z · https://practicesoftwaretesting.com/auth/login</small>
+            <div class="obs">Observed: messages shown: email-error=&quot;Email format is invalid&quot;</div><div class="obs">Observed: login requests sent to the server: 0</div>
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-001-02-Malformed-email-i-8f65ae/02-Enter-malformed-email-e-331fbd.png"><img loading="lazy" src="prod/TC-LOGIN-001-02-Malformed-email-i-8f65ae/02-Enter-malformed-email-e-331fbd.png" alt="step 2"></a></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-001-02 Malformed email is rejected [no-at-sign] <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-001</b> · test case <b>TC-LOGIN-001-02</b> ·
+           env <b>prod</b> (https://practicesoftwaretesting.com) · chromium · app v2.5 | Built 2026-12-22 ·
+           code <code>4f29260</code> · spec <code>tests/ui/login/login-validation.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Open the login page</b><br><small>2026-12-23T09:55:23.373Z · https://practicesoftwaretesting.com/auth/login</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-001-02-Malformed-email-i-031437/01-Open-the-login-page.png"><img loading="lazy" src="prod/TC-LOGIN-001-02-Malformed-email-i-031437/01-Open-the-login-page.png" alt="step 1"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Enter malformed email &quot;plainaddress&quot; and a non-empty password, then submit</b><br><small>2026-12-23T09:55:26.078Z · https://practicesoftwaretesting.com/auth/login</small>
+            <div class="obs">Observed: messages shown: email-error=&quot;Email format is invalid&quot;</div><div class="obs">Observed: login requests sent to the server: 0</div>
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-001-02-Malformed-email-i-031437/02-Enter-malformed-email-p-9569fe.png"><img loading="lazy" src="prod/TC-LOGIN-001-02-Malformed-email-i-031437/02-Enter-malformed-email-p-9569fe.png" alt="step 2"></a></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test fail">
+        <h2>TC-LOGIN-001-03 Valid email with empty password shows only the password error <span class="badge">FAILED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-001</b> · test case <b>TC-LOGIN-001-03</b> ·
+           env <b>bugs</b> (https://with-bugs.practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/ui/login/login-validation.spec.ts</code></p>
+        <pre class="err">Error: expect(locator).toHaveText(expected) failed
+
+Locator: locator(&#39;[data-test=&quot;password-error&quot;]&#39;)
+Expected: &quot;Password is required&quot;
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toHaveText&quot; locator(&#39;[data-test=&quot;password-error&quot;]&#39;) with timeout 10000ms
+  - waiting for locator(&#39;[data-test=&quot;password-error&quot;]&#39;)
+</pre>
+        <p>Playwright files: <a href="bugs/TC-LOGIN-001-03-Valid-email-with-4a9232/trace.zip">trace.zip</a></p>
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Precondition: register a fresh customer through the API</b><br><small>2026-12-23T09:55:57.499Z</small>
+            <div class="obs">Observed: customer: qa.auto.17980197574997906@example.com</div>
+            
+            <div><a href="bugs/TC-LOGIN-001-03-Valid-email-with-4a9232/01.01-POST-usersregister-201.json">01.01-POST-usersregister-201.json</a> <small>sha256 7cc3360d385f…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Open the login page</b><br><small>2026-12-23T09:55:57.969Z · https://with-bugs.practicesoftwaretesting.com/#/auth/login</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="bugs/TC-LOGIN-001-03-Valid-email-with-4a9232/02-Open-the-login-page.png"><img loading="lazy" src="bugs/TC-LOGIN-001-03-Valid-email-with-4a9232/02-Open-the-login-page.png" alt="step 2"></a></td>
+        </tr>
+        <tr class="failed">
+          <td>3</td>
+          <td><b>Enter a registered email, leave the password empty, then submit</b><br><small>2026-12-23T09:55:59.930Z · https://with-bugs.practicesoftwaretesting.com/#/auth/login</small>
+            <div class="obs">Observed: messages shown: login-error=&quot;Invalid email or password&quot;</div><div class="obs">Observed: login requests sent to the server: 1</div>
+            <pre class="err">expect(locator).toHaveText(expected) failed
+
+Locator: locator(&#39;[data-test=&quot;password-error&quot;]&#39;)
+Expected: &quot;Password is required&quot;
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toHaveText&quot; locator(&#39;[data-test=&quot;password-error&quot;]&#39;) with timeout 10000ms
+  - waiting for locator(&#39;[data-test=&quot;password-error&quot;]&#39;)
+</pre>
+            
+          </td>
+          <td class="st">FAILED</td>
+          <td><a href="bugs/TC-LOGIN-001-03-Valid-email-with-4a9232/03-Enter-a-registered-emai-8240b0.png"><img loading="lazy" src="bugs/TC-LOGIN-001-03-Valid-email-with-4a9232/03-Enter-a-registered-emai-8240b0.png" alt="step 3"></a></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-001-03 Valid email with empty password shows only the password error <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-001</b> · test case <b>TC-LOGIN-001-03</b> ·
+           env <b>prod</b> (https://practicesoftwaretesting.com) · chromium · app v2.5 | Built 2026-12-22 ·
+           code <code>4f29260</code> · spec <code>tests/ui/login/login-validation.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Precondition: register a fresh customer through the API</b><br><small>2026-12-23T09:55:28.086Z</small>
+            <div class="obs">Observed: customer: qa.auto.17980197280862320@example.com</div>
+            
+            <div><a href="prod/TC-LOGIN-001-03-Valid-email-with-4a9232/01.01-POST-usersregister-201.json">01.01-POST-usersregister-201.json</a> <small>sha256 26d47218fced…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Open the login page</b><br><small>2026-12-23T09:55:28.490Z · https://practicesoftwaretesting.com/auth/login</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-001-03-Valid-email-with-4a9232/02-Open-the-login-page.png"><img loading="lazy" src="prod/TC-LOGIN-001-03-Valid-email-with-4a9232/02-Open-the-login-page.png" alt="step 2"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>3</td>
+          <td><b>Enter a registered email, leave the password empty, then submit</b><br><small>2026-12-23T09:55:29.828Z · https://practicesoftwaretesting.com/auth/login</small>
+            <div class="obs">Observed: messages shown: password-error=&quot;Password is required&quot;</div><div class="obs">Observed: login requests sent to the server: 0</div>
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-001-03-Valid-email-with-4a9232/03-Enter-a-registered-emai-8240b0.png"><img loading="lazy" src="prod/TC-LOGIN-001-03-Valid-email-with-4a9232/03-Enter-a-registered-emai-8240b0.png" alt="step 3"></a></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test fail">
+        <h2>TC-LOGIN-002-01 Customer is redirected to My account after login <span class="badge">FAILED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-002</b> · test case <b>TC-LOGIN-002-01</b> ·
+           env <b>bugs</b> (https://with-bugs.practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/ui/login/login-success.spec.ts</code></p>
+        <pre class="err">Error: expect(locator).toContainText(expected) failed
+
+Locator: locator(&#39;[data-test=&quot;nav-menu&quot;], [data-test=&quot;nav-user-menu&quot;]&#39;)
+Expected substring: &quot;Qa Autodicgfh&quot;
+Received string:    &quot; User Data not found &quot;
+Timeout: 10000ms
+
+Call log:
+  - Expect &quot;toContainText&quot; locator(&#39;[data-test=&quot;nav-menu&quot;], [data-test=&quot;nav-user-menu&quot;]&#39;) with timeout 10000ms
+  - waiting for locator(&#39;[data-test=&quot;nav-menu&quot;], [data-test=&quot;nav-user-menu&quot;]&#39;)
+    23 × locator resolved to &lt;a href=&quot;#&quot; role=&quot;button&quot; id=&quot;user-menu&quot; aria-expanded=&quot;false&quot; data-test=&quot;nav-user-menu&quot; data-bs-toggle=&quot;dropdown&quot; _ngcontent-ng-c2781432996=&quot;&quot; class=&quot;nav-link dropdown-toggle&quot;&gt; User Data not found &lt;/a&gt;
+       - unexpected value &quot; User Data not found &quot;
+</pre>
+        <p>Playwright files: <a href="bugs/TC-LOGIN-002-01-Customer-is-redir-a663b8/trace.zip">trace.zip</a></p>
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Precondition: register a fresh customer through the API</b><br><small>2026-12-23T09:55:36.538Z</small>
+            <div class="obs">Observed: customer: qa.auto.17980197365382657@example.com</div>
+            
+            <div><a href="bugs/TC-LOGIN-002-01-Customer-is-redir-a663b8/01.01-POST-usersregister-201.json">01.01-POST-usersregister-201.json</a> <small>sha256 74534a3969c7…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Open the login page</b><br><small>2026-12-23T09:55:36.846Z · https://with-bugs.practicesoftwaretesting.com/#/auth/login</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="bugs/TC-LOGIN-002-01-Customer-is-redir-a663b8/02-Open-the-login-page.png"><img loading="lazy" src="bugs/TC-LOGIN-002-01-Customer-is-redir-a663b8/02-Open-the-login-page.png" alt="step 2"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>3</td>
+          <td><b>Enter the customer email and password, then submit</b><br><small>2026-12-23T09:55:39.161Z · https://with-bugs.practicesoftwaretesting.com/#/account</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="bugs/TC-LOGIN-002-01-Customer-is-redir-a663b8/03-Enter-the-customer-emai-dc0849.png"><img loading="lazy" src="bugs/TC-LOGIN-002-01-Customer-is-redir-a663b8/03-Enter-the-customer-emai-dc0849.png" alt="step 3"></a></td>
+        </tr>
+        <tr class="failed">
+          <td>4</td>
+          <td><b>Verify the My account page is shown with the customer name in the navigation</b><br><small>2026-12-23T09:55:40.672Z · https://with-bugs.practicesoftwaretesting.com/#/account</small>
+            <div class="obs">Observed: page title=&quot;My account&quot;</div><div class="obs">Observed: user menu=&quot;User Data not found&quot;, expected to contain &quot;Qa Autodicgfh&quot;</div>
+            <pre class="err">expect(locator).toContainText(expected) failed
+
+Locator: locator(&#39;[data-test=&quot;nav-menu&quot;], [data-test=&quot;nav-user-menu&quot;]&#39;)
+Expected substring: &quot;Qa Autodicgfh&quot;
+Received string:    &quot; User Data not found &quot;
+Timeout: 10000ms
+
+Call log:
+  - Expect &quot;toContainText&quot; locator(&#39;[data-test=&quot;nav-menu&quot;], [data-test=&quot;nav-user-menu&quot;]&#39;) with timeout 10000ms
+  - waiting for locator(&#39;[data-test=&quot;nav-menu&quot;], [data-test=&quot;nav-user-menu&quot;]&#39;)
+    23 × locator resolved to &lt;a href=&quot;#&quot; role=&quot;button&quot; id=&quot;user-menu&quot; aria-expanded=&quot;false&quot; data-test=&quot;nav-user-menu&quot; data-bs-toggle=&quot;dropdown&quot; _ngcontent-ng-c2781432996=&quot;&quot; class=&quot;nav-link dropdown-toggle&quot;&gt; User Data not found &lt;/a&gt;
+       - unexpected value &quot; User Data not found &quot;
+</pre>
+            
+          </td>
+          <td class="st">FAILED</td>
+          <td><a href="bugs/TC-LOGIN-002-01-Customer-is-redir-a663b8/04-Verify-the-My-account-p-47499e.png"><img loading="lazy" src="bugs/TC-LOGIN-002-01-Customer-is-redir-a663b8/04-Verify-the-My-account-p-47499e.png" alt="step 4"></a></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-002-01 Customer is redirected to My account after login <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-002</b> · test case <b>TC-LOGIN-002-01</b> ·
+           env <b>prod</b> (https://practicesoftwaretesting.com) · chromium · app v2.5 | Built 2026-12-22 ·
+           code <code>4f29260</code> · spec <code>tests/ui/login/login-success.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Precondition: register a fresh customer through the API</b><br><small>2026-12-23T09:54:59.550Z</small>
+            <div class="obs">Observed: customer: qa.auto.17980196995506845@example.com</div>
+            
+            <div><a href="prod/TC-LOGIN-002-01-Customer-is-redir-a663b8/01.01-POST-usersregister-201.json">01.01-POST-usersregister-201.json</a> <small>sha256 440b8295c5f8…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Open the login page</b><br><small>2026-12-23T09:55:00.069Z · https://practicesoftwaretesting.com/auth/login</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-002-01-Customer-is-redir-a663b8/02-Open-the-login-page.png"><img loading="lazy" src="prod/TC-LOGIN-002-01-Customer-is-redir-a663b8/02-Open-the-login-page.png" alt="step 2"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>3</td>
+          <td><b>Enter the customer email and password, then submit</b><br><small>2026-12-23T09:55:11.545Z · https://practicesoftwaretesting.com/account</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-002-01-Customer-is-redir-a663b8/03-Enter-the-customer-emai-dc0849.png"><img loading="lazy" src="prod/TC-LOGIN-002-01-Customer-is-redir-a663b8/03-Enter-the-customer-emai-dc0849.png" alt="step 3"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>4</td>
+          <td><b>Verify the My account page is shown with the customer name in the navigation</b><br><small>2026-12-23T09:55:17.163Z · https://practicesoftwaretesting.com/account</small>
+            <div class="obs">Observed: page title=&quot;My account&quot;</div><div class="obs">Observed: user menu=&quot;Qa Autofagief&quot;, expected to contain &quot;Qa Autofagief&quot;</div>
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-002-01-Customer-is-redir-a663b8/04-Verify-the-My-account-p-47499e.png"><img loading="lazy" src="prod/TC-LOGIN-002-01-Customer-is-redir-a663b8/04-Verify-the-My-account-p-47499e.png" alt="step 4"></a></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-002-02 Admin is redirected to the admin dashboard after login <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-002</b> · test case <b>TC-LOGIN-002-02</b> ·
+           env <b>bugs</b> (https://with-bugs.practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/ui/login/login-success.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Open the login page</b><br><small>2026-12-23T09:55:40.814Z · https://with-bugs.practicesoftwaretesting.com/#/auth/login</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="bugs/TC-LOGIN-002-02-Admin-is-redirect-25f231/01-Open-the-login-page.png"><img loading="lazy" src="bugs/TC-LOGIN-002-02-Admin-is-redirect-25f231/01-Open-the-login-page.png" alt="step 1"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Enter the admin email and password, then submit</b><br><small>2026-12-23T09:55:42.706Z · https://with-bugs.practicesoftwaretesting.com/#/admin/dashboard</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="bugs/TC-LOGIN-002-02-Admin-is-redirect-25f231/02-Enter-the-admin-email-a-32eea9.png"><img loading="lazy" src="bugs/TC-LOGIN-002-02-Admin-is-redirect-25f231/02-Enter-the-admin-email-a-32eea9.png" alt="step 2"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>3</td>
+          <td><b>Verify the admin dashboard is shown</b><br><small>2026-12-23T09:55:44.179Z · https://with-bugs.practicesoftwaretesting.com/#/admin/dashboard</small>
+            <div class="obs">Observed: dashboard heading=&quot;Sales over the years&quot;</div>
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="bugs/TC-LOGIN-002-02-Admin-is-redirect-25f231/03-Verify-the-admin-dashbo-01dcab.png"><img loading="lazy" src="bugs/TC-LOGIN-002-02-Admin-is-redirect-25f231/03-Verify-the-admin-dashbo-01dcab.png" alt="step 3"></a></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-002-02 Admin is redirected to the admin dashboard after login <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-002</b> · test case <b>TC-LOGIN-002-02</b> ·
+           env <b>prod</b> (https://practicesoftwaretesting.com) · chromium · app v2.5 | Built 2026-12-22 ·
+           code <code>4f29260</code> · spec <code>tests/ui/login/login-success.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Open the login page</b><br><small>2026-12-23T09:55:21.225Z · https://practicesoftwaretesting.com/auth/login</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-002-02-Admin-is-redirect-25f231/01-Open-the-login-page.png"><img loading="lazy" src="prod/TC-LOGIN-002-02-Admin-is-redirect-25f231/01-Open-the-login-page.png" alt="step 1"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Enter the admin email and password, then submit</b><br><small>2026-12-23T09:55:23.399Z · https://practicesoftwaretesting.com/admin/dashboard</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-002-02-Admin-is-redirect-25f231/02-Enter-the-admin-email-a-32eea9.png"><img loading="lazy" src="prod/TC-LOGIN-002-02-Admin-is-redirect-25f231/02-Enter-the-admin-email-a-32eea9.png" alt="step 2"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>3</td>
+          <td><b>Verify the admin dashboard is shown</b><br><small>2026-12-23T09:55:24.629Z · https://practicesoftwaretesting.com/admin/dashboard</small>
+            <div class="obs">Observed: dashboard heading=&quot;Sales over the years&quot;</div>
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-002-02-Admin-is-redirect-25f231/03-Verify-the-admin-dashbo-01dcab.png"><img loading="lazy" src="prod/TC-LOGIN-002-02-Admin-is-redirect-25f231/03-Verify-the-admin-dashbo-01dcab.png" alt="step 3"></a></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-002-03 Valid credentials return a bearer token that identifies the user <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-002</b> · test case <b>TC-LOGIN-002-03</b> ·
+           env <b>bugs</b> (https://with-bugs.practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/api/login/login-api.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Precondition: register a fresh customer through the API</b><br><small>2026-12-23T09:55:35.134Z</small>
+            <div class="obs">Observed: customer: qa.auto.179801973513422@example.com</div>
+            
+            <div><a href="bugs/TC-LOGIN-002-03-Valid-credentials-83e85d/01.01-POST-usersregister-201.json">01.01-POST-usersregister-201.json</a> <small>sha256 b5a1da162eb3…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>POST /users/login with the customer credentials</b><br><small>2026-12-23T09:55:35.496Z</small>
+            <div class="obs">Observed: status=200; token_type=bearer; expires_in=15600000; access_token present: true</div>
+            
+            <div><a href="bugs/TC-LOGIN-002-03-Valid-credentials-83e85d/02.01-POST-userslogin-200.json">02.01-POST-userslogin-200.json</a> <small>sha256 b6b6b134f779…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>3</td>
+          <td><b>GET /users/me with the token</b><br><small>2026-12-23T09:55:35.606Z</small>
+            <div class="obs">Observed: status=200; email=qa.auto.179801973513422@example.com</div>
+            
+            <div><a href="bugs/TC-LOGIN-002-03-Valid-credentials-83e85d/03.01-GET-usersme-200.json">03.01-GET-usersme-200.json</a> <small>sha256 2cd7e524dd6e…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-002-03 Valid credentials return a bearer token that identifies the user <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-002</b> · test case <b>TC-LOGIN-002-03</b> ·
+           env <b>prod</b> (https://practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/api/login/login-api.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Precondition: register a fresh customer through the API</b><br><small>2026-12-23T09:54:56.935Z</small>
+            <div class="obs">Observed: customer: qa.auto.1798019696935136@example.com</div>
+            
+            <div><a href="prod/TC-LOGIN-002-03-Valid-credentials-83e85d/01.01-POST-usersregister-201.json">01.01-POST-usersregister-201.json</a> <small>sha256 565aa2f3eb43…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>POST /users/login with the customer credentials</b><br><small>2026-12-23T09:54:57.371Z</small>
+            <div class="obs">Observed: status=200; token_type=bearer; expires_in=300; access_token present: true</div>
+            
+            <div><a href="prod/TC-LOGIN-002-03-Valid-credentials-83e85d/02.01-POST-userslogin-200.json">02.01-POST-userslogin-200.json</a> <small>sha256 013dd55e155a…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>3</td>
+          <td><b>GET /users/me with the token</b><br><small>2026-12-23T09:54:57.631Z</small>
+            <div class="obs">Observed: status=200; email=qa.auto.1798019696935136@example.com</div>
+            
+            <div><a href="prod/TC-LOGIN-002-03-Valid-credentials-83e85d/03.01-GET-usersme-200.json">03.01-GET-usersme-200.json</a> <small>sha256 c8e75b0fe14b…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-003-01 Wrong password for a registered email is rejected <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-003</b> · test case <b>TC-LOGIN-003-01</b> ·
+           env <b>bugs</b> (https://with-bugs.practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/ui/login/login-invalid-credentials.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Precondition: register a fresh customer through the API</b><br><small>2026-12-23T09:55:35.883Z</small>
+            <div class="obs">Observed: customer: qa.auto.17980197358833583@example.com</div>
+            
+            <div><a href="bugs/TC-LOGIN-003-01-Wrong-password-fo-59fb62/01.01-POST-usersregister-201.json">01.01-POST-usersregister-201.json</a> <small>sha256 a68136b7fc64…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Open the login page</b><br><small>2026-12-23T09:55:36.056Z · https://with-bugs.practicesoftwaretesting.com/#/auth/login</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="bugs/TC-LOGIN-003-01-Wrong-password-fo-59fb62/02-Open-the-login-page.png"><img loading="lazy" src="bugs/TC-LOGIN-003-01-Wrong-password-fo-59fb62/02-Open-the-login-page.png" alt="step 2"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>3</td>
+          <td><b>Enter a registered email with a wrong password, then submit</b><br><small>2026-12-23T09:55:38.989Z · https://with-bugs.practicesoftwaretesting.com/#/auth/login</small>
+            <div class="obs">Observed: HTTP 401; messages shown: login-error=&quot;Invalid email or password&quot;</div>
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="bugs/TC-LOGIN-003-01-Wrong-password-fo-59fb62/03-Enter-a-registered-emai-e17473.png"><img loading="lazy" src="bugs/TC-LOGIN-003-01-Wrong-password-fo-59fb62/03-Enter-a-registered-emai-e17473.png" alt="step 3"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>4</td>
+          <td><b>Verify the user is still on the login page and not signed in</b><br><small>2026-12-23T09:55:40.742Z · https://with-bugs.practicesoftwaretesting.com/#/auth/login</small>
+            <div class="obs">Observed: url=https://with-bugs.practicesoftwaretesting.com/#/auth/login; user menus present: 0</div>
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="bugs/TC-LOGIN-003-01-Wrong-password-fo-59fb62/04-Verify-the-user-is-stil-90b0cc.png"><img loading="lazy" src="bugs/TC-LOGIN-003-01-Wrong-password-fo-59fb62/04-Verify-the-user-is-stil-90b0cc.png" alt="step 4"></a></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-003-01 Wrong password for a registered email is rejected <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-003</b> · test case <b>TC-LOGIN-003-01</b> ·
+           env <b>prod</b> (https://practicesoftwaretesting.com) · chromium · app v2.5 | Built 2026-12-22 ·
+           code <code>4f29260</code> · spec <code>tests/ui/login/login-invalid-credentials.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Precondition: register a fresh customer through the API</b><br><small>2026-12-23T09:54:59.315Z</small>
+            <div class="obs">Observed: customer: qa.auto.1798019699315271@example.com</div>
+            
+            <div><a href="prod/TC-LOGIN-003-01-Wrong-password-fo-59fb62/01.01-POST-usersregister-201.json">01.01-POST-usersregister-201.json</a> <small>sha256 b68cac0b51c4…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Open the login page</b><br><small>2026-12-23T09:54:59.798Z · https://practicesoftwaretesting.com/auth/login</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-003-01-Wrong-password-fo-59fb62/02-Open-the-login-page.png"><img loading="lazy" src="prod/TC-LOGIN-003-01-Wrong-password-fo-59fb62/02-Open-the-login-page.png" alt="step 2"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>3</td>
+          <td><b>Enter a registered email with a wrong password, then submit</b><br><small>2026-12-23T09:55:12.094Z · https://practicesoftwaretesting.com/auth/login</small>
+            <div class="obs">Observed: HTTP 401; messages shown: login-error=&quot;Invalid email or password&quot;</div>
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-003-01-Wrong-password-fo-59fb62/03-Enter-a-registered-emai-e17473.png"><img loading="lazy" src="prod/TC-LOGIN-003-01-Wrong-password-fo-59fb62/03-Enter-a-registered-emai-e17473.png" alt="step 3"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>4</td>
+          <td><b>Verify the user is still on the login page and not signed in</b><br><small>2026-12-23T09:55:16.811Z · https://practicesoftwaretesting.com/auth/login</small>
+            <div class="obs">Observed: url=https://practicesoftwaretesting.com/auth/login; user menus present: 0</div>
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-003-01-Wrong-password-fo-59fb62/04-Verify-the-user-is-stil-90b0cc.png"><img loading="lazy" src="prod/TC-LOGIN-003-01-Wrong-password-fo-59fb62/04-Verify-the-user-is-stil-90b0cc.png" alt="step 4"></a></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-003-02 Unregistered email gets the same generic message <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-003</b> · test case <b>TC-LOGIN-003-02</b> ·
+           env <b>bugs</b> (https://with-bugs.practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/ui/login/login-invalid-credentials.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Open the login page</b><br><small>2026-12-23T09:55:35.875Z · https://with-bugs.practicesoftwaretesting.com/#/auth/login</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="bugs/TC-LOGIN-003-02-Unregistered-emai-60a453/01-Open-the-login-page.png"><img loading="lazy" src="bugs/TC-LOGIN-003-02-Unregistered-emai-60a453/01-Open-the-login-page.png" alt="step 1"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Enter an unregistered email with any password, then submit</b><br><small>2026-12-23T09:55:38.989Z · https://with-bugs.practicesoftwaretesting.com/#/auth/login</small>
+            <div class="obs">Observed: email used: nobody.1798019735874@example.com; HTTP 401; messages shown: login-error=&quot;Invalid email or password&quot;</div>
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="bugs/TC-LOGIN-003-02-Unregistered-emai-60a453/02-Enter-an-unregistered-e-c7b498.png"><img loading="lazy" src="bugs/TC-LOGIN-003-02-Unregistered-emai-60a453/02-Enter-an-unregistered-e-c7b498.png" alt="step 2"></a></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-003-02 Unregistered email gets the same generic message <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-003</b> · test case <b>TC-LOGIN-003-02</b> ·
+           env <b>prod</b> (https://practicesoftwaretesting.com) · chromium · app v2.5 | Built 2026-12-22 ·
+           code <code>4f29260</code> · spec <code>tests/ui/login/login-invalid-credentials.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Open the login page</b><br><small>2026-12-23T09:54:59.301Z · https://practicesoftwaretesting.com/auth/login</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-003-02-Unregistered-emai-60a453/01-Open-the-login-page.png"><img loading="lazy" src="prod/TC-LOGIN-003-02-Unregistered-emai-60a453/01-Open-the-login-page.png" alt="step 1"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Enter an unregistered email with any password, then submit</b><br><small>2026-12-23T09:55:12.559Z · https://practicesoftwaretesting.com/auth/login</small>
+            <div class="obs">Observed: email used: nobody.1798019699300@example.com; HTTP 401; messages shown: login-error=&quot;Invalid email or password&quot;</div>
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-003-02-Unregistered-emai-60a453/02-Enter-an-unregistered-e-c7b498.png"><img loading="lazy" src="prod/TC-LOGIN-003-02-Unregistered-emai-60a453/02-Enter-an-unregistered-e-c7b498.png" alt="step 2"></a></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-003-03 Wrong password is rejected with 401 and no token <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-003</b> · test case <b>TC-LOGIN-003-03</b> ·
+           env <b>bugs</b> (https://with-bugs.practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/api/login/login-api.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Precondition: register a fresh customer through the API</b><br><small>2026-12-23T09:55:35.126Z</small>
+            <div class="obs">Observed: customer: qa.auto.17980197351275355@example.com</div>
+            
+            <div><a href="bugs/TC-LOGIN-003-03-Wrong-password-is-21b86c/01.01-POST-usersregister-201.json">01.01-POST-usersregister-201.json</a> <small>sha256 ba3935d2090f…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>POST /users/login with a registered email and a wrong password</b><br><small>2026-12-23T09:55:35.467Z</small>
+            <div class="obs">Observed: status=401; access_token present: false</div>
+            
+            <div><a href="bugs/TC-LOGIN-003-03-Wrong-password-is-21b86c/02.01-POST-userslogin-401.json">02.01-POST-userslogin-401.json</a> <small>sha256 a7fddf92f92a…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-003-03 Wrong password is rejected with 401 and no token <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-003</b> · test case <b>TC-LOGIN-003-03</b> ·
+           env <b>prod</b> (https://practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/api/login/login-api.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Precondition: register a fresh customer through the API</b><br><small>2026-12-23T09:54:57.073Z</small>
+            <div class="obs">Observed: customer: qa.auto.17980196970735262@example.com</div>
+            
+            <div><a href="prod/TC-LOGIN-003-03-Wrong-password-is-21b86c/01.01-POST-usersregister-201.json">01.01-POST-usersregister-201.json</a> <small>sha256 f9f2caec7a03…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>POST /users/login with a registered email and a wrong password</b><br><small>2026-12-23T09:54:57.572Z</small>
+            <div class="obs">Observed: status=401; access_token present: false</div>
+            
+            <div><a href="prod/TC-LOGIN-003-03-Wrong-password-is-21b86c/02.01-POST-userslogin-401.json">02.01-POST-userslogin-401.json</a> <small>sha256 9326cf646019…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test fail">
+        <h2>TC-LOGIN-004-01 Fourth attempt after three consecutive failures returns 423 Locked <span class="badge">FAILED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-004</b> · test case <b>TC-LOGIN-004-01</b> ·
+           env <b>bugs</b> (https://with-bugs.practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/api/login/lockout-api.spec.ts</code></p>
+        <pre class="err">Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: 423
+Received: 401</pre>
+        <p>Playwright files: <a href="bugs/TC-LOGIN-004-01-Fourth-attempt-af-3ce0d5/trace.zip">trace.zip</a></p>
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Precondition: register a fresh customer through the API</b><br><small>2026-12-23T09:55:32.730Z</small>
+            <div class="obs">Observed: customer: qa.auto.1798019732730230@example.com</div>
+            
+            <div><a href="bugs/TC-LOGIN-004-01-Fourth-attempt-af-3ce0d5/01.01-POST-usersregister-201.json">01.01-POST-usersregister-201.json</a> <small>sha256 de8107106b8d…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Failed attempt 1: wrong password</b><br><small>2026-12-23T09:55:33.054Z</small>
+            <div class="obs">Observed: status=401</div>
+            
+            <div><a href="bugs/TC-LOGIN-004-01-Fourth-attempt-af-3ce0d5/02.01-POST-userslogin-401.json">02.01-POST-userslogin-401.json</a> <small>sha256 a6fdf801765b…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>3</td>
+          <td><b>Failed attempt 2: wrong password</b><br><small>2026-12-23T09:55:33.147Z</small>
+            <div class="obs">Observed: status=401</div>
+            
+            <div><a href="bugs/TC-LOGIN-004-01-Fourth-attempt-af-3ce0d5/03.01-POST-userslogin-401.json">03.01-POST-userslogin-401.json</a> <small>sha256 c6cfae90a2b2…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>4</td>
+          <td><b>Failed attempt 3: wrong password</b><br><small>2026-12-23T09:55:33.230Z</small>
+            <div class="obs">Observed: status=401</div>
+            
+            <div><a href="bugs/TC-LOGIN-004-01-Fourth-attempt-af-3ce0d5/04.01-POST-userslogin-401.json">04.01-POST-userslogin-401.json</a> <small>sha256 f445b30734b2…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="failed">
+          <td>5</td>
+          <td><b>Attempt 4: wrong password</b><br><small>2026-12-23T09:55:33.303Z</small>
+            <div class="obs">Observed: status=401 body={&quot;error&quot;:&quot;Unauthorized&quot;}</div>
+            <pre class="err">expect(received).toBe(expected) // Object.is equality
+
+Expected: 423
+Received: 401</pre>
+            <div><a href="bugs/TC-LOGIN-004-01-Fourth-attempt-af-3ce0d5/05.01-POST-userslogin-401.json">05.01-POST-userslogin-401.json</a> <small>sha256 b06550cb17e7…</small></div>
+          </td>
+          <td class="st">FAILED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-004-01 Fourth attempt after three consecutive failures returns 423 Locked <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-004</b> · test case <b>TC-LOGIN-004-01</b> ·
+           env <b>prod</b> (https://practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/api/login/lockout-api.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Precondition: register a fresh customer through the API</b><br><small>2026-12-23T09:54:55.115Z</small>
+            <div class="obs">Observed: customer: qa.auto.17980196951155236@example.com</div>
+            
+            <div><a href="prod/TC-LOGIN-004-01-Fourth-attempt-af-3ce0d5/01.01-POST-usersregister-201.json">01.01-POST-usersregister-201.json</a> <small>sha256 69b9c44417a9…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Failed attempt 1: wrong password</b><br><small>2026-12-23T09:54:55.672Z</small>
+            <div class="obs">Observed: status=401</div>
+            
+            <div><a href="prod/TC-LOGIN-004-01-Fourth-attempt-af-3ce0d5/02.01-POST-userslogin-401.json">02.01-POST-userslogin-401.json</a> <small>sha256 ad497030c8af…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>3</td>
+          <td><b>Failed attempt 2: wrong password</b><br><small>2026-12-23T09:54:56.015Z</small>
+            <div class="obs">Observed: status=401</div>
+            
+            <div><a href="prod/TC-LOGIN-004-01-Fourth-attempt-af-3ce0d5/03.01-POST-userslogin-401.json">03.01-POST-userslogin-401.json</a> <small>sha256 c7081fb803eb…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>4</td>
+          <td><b>Failed attempt 3: wrong password</b><br><small>2026-12-23T09:54:56.294Z</small>
+            <div class="obs">Observed: status=401</div>
+            
+            <div><a href="prod/TC-LOGIN-004-01-Fourth-attempt-af-3ce0d5/04.01-POST-userslogin-401.json">04.01-POST-userslogin-401.json</a> <small>sha256 b871c0abde14…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>5</td>
+          <td><b>Attempt 4: wrong password</b><br><small>2026-12-23T09:54:56.594Z</small>
+            <div class="obs">Observed: status=423 body={&quot;error&quot;:&quot;Account locked, too many failed attempts. Please contact the administrator.&quot;}</div>
+            
+            <div><a href="prod/TC-LOGIN-004-01-Fourth-attempt-af-3ce0d5/05.01-POST-userslogin-423.json">05.01-POST-userslogin-423.json</a> <small>sha256 cec2b7cb7be3…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test fail">
+        <h2>TC-LOGIN-004-02 A locked account cannot log in even with the correct password <span class="badge">FAILED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-004</b> · test case <b>TC-LOGIN-004-02</b> ·
+           env <b>bugs</b> (https://with-bugs.practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/api/login/lockout-api.spec.ts</code></p>
+        <pre class="err">Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: 423
+Received: 200</pre>
+        <p>Playwright files: <a href="bugs/TC-LOGIN-004-02-A-locked-account-a9c509/trace.zip">trace.zip</a></p>
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Precondition: register a fresh customer through the API</b><br><small>2026-12-23T09:55:32.749Z</small>
+            <div class="obs">Observed: customer: qa.auto.17980197327495652@example.com</div>
+            
+            <div><a href="bugs/TC-LOGIN-004-02-A-locked-account-a9c509/01.01-POST-usersregister-201.json">01.01-POST-usersregister-201.json</a> <small>sha256 5de6a58ce600…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Lock the account with three failed attempts</b><br><small>2026-12-23T09:55:33.071Z</small>
+            <div class="obs">Observed: statuses=401, 401, 401</div>
+            
+            <div><a href="bugs/TC-LOGIN-004-02-A-locked-account-a9c509/02.01-POST-userslogin-401.json">02.01-POST-userslogin-401.json</a> <small>sha256 c62a01d1a072…</small></div><div><a href="bugs/TC-LOGIN-004-02-A-locked-account-a9c509/02.02-POST-userslogin-401.json">02.02-POST-userslogin-401.json</a> <small>sha256 cc637e2cdd14…</small></div><div><a href="bugs/TC-LOGIN-004-02-A-locked-account-a9c509/02.03-POST-userslogin-401.json">02.03-POST-userslogin-401.json</a> <small>sha256 0b93e96de580…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="failed">
+          <td>3</td>
+          <td><b>Log in with the correct password</b><br><small>2026-12-23T09:55:33.292Z</small>
+            <div class="obs">Observed: status=200; access_token present: true</div>
+            <pre class="err">expect(received).toBe(expected) // Object.is equality
+
+Expected: 423
+Received: 200</pre>
+            <div><a href="bugs/TC-LOGIN-004-02-A-locked-account-a9c509/03.01-POST-userslogin-200.json">03.01-POST-userslogin-200.json</a> <small>sha256 8998d84a16e2…</small></div>
+          </td>
+          <td class="st">FAILED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-004-02 A locked account cannot log in even with the correct password <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-004</b> · test case <b>TC-LOGIN-004-02</b> ·
+           env <b>prod</b> (https://practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/api/login/lockout-api.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Precondition: register a fresh customer through the API</b><br><small>2026-12-23T09:54:55.141Z</small>
+            <div class="obs">Observed: customer: qa.auto.17980196951419691@example.com</div>
+            
+            <div><a href="prod/TC-LOGIN-004-02-A-locked-account-a9c509/01.01-POST-usersregister-201.json">01.01-POST-usersregister-201.json</a> <small>sha256 6fcb935b0ba5…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Lock the account with three failed attempts</b><br><small>2026-12-23T09:54:55.907Z</small>
+            <div class="obs">Observed: statuses=401, 401, 401</div>
+            
+            <div><a href="prod/TC-LOGIN-004-02-A-locked-account-a9c509/02.01-POST-userslogin-401.json">02.01-POST-userslogin-401.json</a> <small>sha256 104d63a98b91…</small></div><div><a href="prod/TC-LOGIN-004-02-A-locked-account-a9c509/02.02-POST-userslogin-401.json">02.02-POST-userslogin-401.json</a> <small>sha256 08d39758ff89…</small></div><div><a href="prod/TC-LOGIN-004-02-A-locked-account-a9c509/02.03-POST-userslogin-401.json">02.03-POST-userslogin-401.json</a> <small>sha256 2cd5a3516ada…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>3</td>
+          <td><b>Log in with the correct password</b><br><small>2026-12-23T09:54:56.783Z</small>
+            <div class="obs">Observed: status=423; access_token present: false</div>
+            
+            <div><a href="prod/TC-LOGIN-004-02-A-locked-account-a9c509/03.01-POST-userslogin-423.json">03.01-POST-userslogin-423.json</a> <small>sha256 79657ba7dd7c…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-004-03 A successful login resets the failed-attempt counter <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-004</b> · test case <b>TC-LOGIN-004-03</b> ·
+           env <b>bugs</b> (https://with-bugs.practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/api/login/lockout-api.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Precondition: register a fresh customer through the API</b><br><small>2026-12-23T09:55:34.152Z</small>
+            <div class="obs">Observed: customer: qa.auto.17980197341535821@example.com</div>
+            
+            <div><a href="bugs/TC-LOGIN-004-03-A-successful-logi-c69cd4/01.01-POST-usersregister-201.json">01.01-POST-usersregister-201.json</a> <small>sha256 56408f576c1e…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Two failed attempts (below the threshold)</b><br><small>2026-12-23T09:55:34.494Z</small>
+            <div class="obs">Observed: statuses=401, 401</div>
+            
+            <div><a href="bugs/TC-LOGIN-004-03-A-successful-logi-c69cd4/02.01-POST-userslogin-401.json">02.01-POST-userslogin-401.json</a> <small>sha256 25c45598bff3…</small></div><div><a href="bugs/TC-LOGIN-004-03-A-successful-logi-c69cd4/02.02-POST-userslogin-401.json">02.02-POST-userslogin-401.json</a> <small>sha256 60df50179c81…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>3</td>
+          <td><b>Correct password</b><br><small>2026-12-23T09:55:34.654Z</small>
+            <div class="obs">Observed: status=200</div>
+            
+            <div><a href="bugs/TC-LOGIN-004-03-A-successful-logi-c69cd4/03.01-POST-userslogin-200.json">03.01-POST-userslogin-200.json</a> <small>sha256 b29278c8b064…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>4</td>
+          <td><b>Two more failed attempts (4 failures in total, but not consecutive)</b><br><small>2026-12-23T09:55:34.741Z</small>
+            <div class="obs">Observed: statuses=401, 401</div>
+            
+            <div><a href="bugs/TC-LOGIN-004-03-A-successful-logi-c69cd4/04.01-POST-userslogin-401.json">04.01-POST-userslogin-401.json</a> <small>sha256 70f8af4bbf28…</small></div><div><a href="bugs/TC-LOGIN-004-03-A-successful-logi-c69cd4/04.02-POST-userslogin-401.json">04.02-POST-userslogin-401.json</a> <small>sha256 65bbb9f06cc0…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>5</td>
+          <td><b>Correct password again</b><br><small>2026-12-23T09:55:34.939Z</small>
+            <div class="obs">Observed: status=200</div>
+            
+            <div><a href="bugs/TC-LOGIN-004-03-A-successful-logi-c69cd4/05.01-POST-userslogin-200.json">05.01-POST-userslogin-200.json</a> <small>sha256 a6af3273d497…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-004-03 A successful login resets the failed-attempt counter <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-004</b> · test case <b>TC-LOGIN-004-03</b> ·
+           env <b>prod</b> (https://practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/api/login/lockout-api.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Precondition: register a fresh customer through the API</b><br><small>2026-12-23T09:54:56.143Z</small>
+            <div class="obs">Observed: customer: qa.auto.17980196961442743@example.com</div>
+            
+            <div><a href="prod/TC-LOGIN-004-03-A-successful-logi-c69cd4/01.01-POST-usersregister-201.json">01.01-POST-usersregister-201.json</a> <small>sha256 25696eb3b05f…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Two failed attempts (below the threshold)</b><br><small>2026-12-23T09:54:56.506Z</small>
+            <div class="obs">Observed: statuses=401, 401</div>
+            
+            <div><a href="prod/TC-LOGIN-004-03-A-successful-logi-c69cd4/02.01-POST-userslogin-401.json">02.01-POST-userslogin-401.json</a> <small>sha256 f8f63680564e…</small></div><div><a href="prod/TC-LOGIN-004-03-A-successful-logi-c69cd4/02.02-POST-userslogin-401.json">02.02-POST-userslogin-401.json</a> <small>sha256 f08ad16a2a39…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>3</td>
+          <td><b>Correct password</b><br><small>2026-12-23T09:54:57.094Z</small>
+            <div class="obs">Observed: status=200</div>
+            
+            <div><a href="prod/TC-LOGIN-004-03-A-successful-logi-c69cd4/03.01-POST-userslogin-200.json">03.01-POST-userslogin-200.json</a> <small>sha256 216b4e17189d…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>4</td>
+          <td><b>Two more failed attempts (4 failures in total, but not consecutive)</b><br><small>2026-12-23T09:54:57.440Z</small>
+            <div class="obs">Observed: statuses=401, 401</div>
+            
+            <div><a href="prod/TC-LOGIN-004-03-A-successful-logi-c69cd4/04.01-POST-userslogin-401.json">04.01-POST-userslogin-401.json</a> <small>sha256 043f6c76bdb1…</small></div><div><a href="prod/TC-LOGIN-004-03-A-successful-logi-c69cd4/04.02-POST-userslogin-401.json">04.02-POST-userslogin-401.json</a> <small>sha256 cad9b23ab332…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>5</td>
+          <td><b>Correct password again</b><br><small>2026-12-23T09:54:58.088Z</small>
+            <div class="obs">Observed: status=200</div>
+            
+            <div><a href="prod/TC-LOGIN-004-03-A-successful-logi-c69cd4/05.01-POST-userslogin-200.json">05.01-POST-userslogin-200.json</a> <small>sha256 753767f3d785…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test fail">
+        <h2>TC-LOGIN-004-04 Locked-account message is shown on the attempt after three failures <span class="badge">FAILED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-004</b> · test case <b>TC-LOGIN-004-04</b> ·
+           env <b>bugs</b> (https://with-bugs.practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/ui/login/login-lockout.spec.ts</code></p>
+        <pre class="err">Error: expect(locator).toHaveText(expected) failed
+
+Locator:  locator(&#39;[data-test=&quot;login-error&quot;]&#39;)
+Expected: &quot;Account locked, too many failed attempts. Please contact the administrator.&quot;
+Received: &quot;Invalid email or password&quot;
+Timeout:  10000ms
+
+Call log:
+  - Expect &quot;toHaveText&quot; locator(&#39;[data-test=&quot;login-error&quot;]&#39;) with timeout 10000ms
+  - waiting for locator(&#39;[data-test=&quot;login-error&quot;]&#39;)
+    23 × locator resolved to &lt;div data-test=&quot;login-error&quot; class=&quot;alert alert-danger&quot;&gt;…&lt;/div&gt;
+       - unexpected value &quot;Invalid email or password&quot;
+</pre>
+        <p>Playwright files: <a href="bugs/TC-LOGIN-004-04-Locked-account-me-ef9b78/trace.zip">trace.zip</a></p>
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Precondition: register a fresh customer through the API</b><br><small>2026-12-23T09:55:36.658Z</small>
+            <div class="obs">Observed: customer: qa.auto.17980197366583888@example.com</div>
+            
+            <div><a href="bugs/TC-LOGIN-004-04-Locked-account-me-ef9b78/01.01-POST-usersregister-201.json">01.01-POST-usersregister-201.json</a> <small>sha256 4b40c01937cf…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Open the login page</b><br><small>2026-12-23T09:55:36.912Z · https://with-bugs.practicesoftwaretesting.com/#/auth/login</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="bugs/TC-LOGIN-004-04-Locked-account-me-ef9b78/02-Open-the-login-page.png"><img loading="lazy" src="bugs/TC-LOGIN-004-04-Locked-account-me-ef9b78/02-Open-the-login-page.png" alt="step 2"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>3</td>
+          <td><b>Failed attempt 1: submit the user&#39;s email with a wrong password</b><br><small>2026-12-23T09:55:39.306Z · https://with-bugs.practicesoftwaretesting.com/#/auth/login</small>
+            <div class="obs">Observed: HTTP 401; messages shown: login-error=&quot;Invalid email or password&quot;</div>
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="bugs/TC-LOGIN-004-04-Locked-account-me-ef9b78/03-Failed-attempt-1-submit-8db408.png"><img loading="lazy" src="bugs/TC-LOGIN-004-04-Locked-account-me-ef9b78/03-Failed-attempt-1-submit-8db408.png" alt="step 3"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>4</td>
+          <td><b>Failed attempt 2: submit the user&#39;s email with a wrong password</b><br><small>2026-12-23T09:55:40.907Z · https://with-bugs.practicesoftwaretesting.com/#/auth/login</small>
+            <div class="obs">Observed: HTTP 401; messages shown: login-error=&quot;Invalid email or password&quot;</div>
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="bugs/TC-LOGIN-004-04-Locked-account-me-ef9b78/04-Failed-attempt-2-submit-328efe.png"><img loading="lazy" src="bugs/TC-LOGIN-004-04-Locked-account-me-ef9b78/04-Failed-attempt-2-submit-328efe.png" alt="step 4"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>5</td>
+          <td><b>Failed attempt 3: submit the user&#39;s email with a wrong password</b><br><small>2026-12-23T09:55:42.334Z · https://with-bugs.practicesoftwaretesting.com/#/auth/login</small>
+            <div class="obs">Observed: HTTP 401; messages shown: login-error=&quot;Invalid email or password&quot;</div>
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="bugs/TC-LOGIN-004-04-Locked-account-me-ef9b78/05-Failed-attempt-3-submit-8bea05.png"><img loading="lazy" src="bugs/TC-LOGIN-004-04-Locked-account-me-ef9b78/05-Failed-attempt-3-submit-8bea05.png" alt="step 5"></a></td>
+        </tr>
+        <tr class="failed">
+          <td>6</td>
+          <td><b>Attempt 4: submit a wrong password again</b><br><small>2026-12-23T09:55:43.859Z · https://with-bugs.practicesoftwaretesting.com/#/auth/login</small>
+            <div class="obs">Observed: HTTP 401; messages shown: login-error=&quot;Invalid email or password&quot;</div>
+            <pre class="err">expect(locator).toHaveText(expected) failed
+
+Locator:  locator(&#39;[data-test=&quot;login-error&quot;]&#39;)
+Expected: &quot;Account locked, too many failed attempts. Please contact the administrator.&quot;
+Received: &quot;Invalid email or password&quot;
+Timeout:  10000ms
+
+Call log:
+  - Expect &quot;toHaveText&quot; locator(&#39;[data-test=&quot;login-error&quot;]&#39;) with timeout 10000ms
+  - waiting for locator(&#39;[data-test=&quot;login-error&quot;]&#39;)
+    23 × locator resolved to &lt;div data-test=&quot;login-error&quot; class=&quot;alert alert-danger&quot;&gt;…&lt;/div&gt;
+       - unexpected value &quot;Invalid email or password&quot;
+</pre>
+            
+          </td>
+          <td class="st">FAILED</td>
+          <td><a href="bugs/TC-LOGIN-004-04-Locked-account-me-ef9b78/06-Attempt-4-submit-a-wron-00bc0b.png"><img loading="lazy" src="bugs/TC-LOGIN-004-04-Locked-account-me-ef9b78/06-Attempt-4-submit-a-wron-00bc0b.png" alt="step 6"></a></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-004-04 Locked-account message is shown on the attempt after three failures <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-004</b> · test case <b>TC-LOGIN-004-04</b> ·
+           env <b>prod</b> (https://practicesoftwaretesting.com) · chromium · app v2.5 | Built 2026-12-22 ·
+           code <code>4f29260</code> · spec <code>tests/ui/login/login-lockout.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Precondition: register a fresh customer through the API</b><br><small>2026-12-23T09:54:59.424Z</small>
+            <div class="obs">Observed: customer: qa.auto.17980196994248041@example.com</div>
+            
+            <div><a href="prod/TC-LOGIN-004-04-Locked-account-me-ef9b78/01.01-POST-usersregister-201.json">01.01-POST-usersregister-201.json</a> <small>sha256 e5e77a73b80d…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Open the login page</b><br><small>2026-12-23T09:54:59.917Z · https://practicesoftwaretesting.com/auth/login</small>
+            
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-004-04-Locked-account-me-ef9b78/02-Open-the-login-page.png"><img loading="lazy" src="prod/TC-LOGIN-004-04-Locked-account-me-ef9b78/02-Open-the-login-page.png" alt="step 2"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>3</td>
+          <td><b>Failed attempt 1: submit the user&#39;s email with a wrong password</b><br><small>2026-12-23T09:55:13.364Z · https://practicesoftwaretesting.com/auth/login</small>
+            <div class="obs">Observed: HTTP 401; messages shown: login-error=&quot;Invalid email or password&quot;</div>
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-004-04-Locked-account-me-ef9b78/03-Failed-attempt-1-submit-8db408.png"><img loading="lazy" src="prod/TC-LOGIN-004-04-Locked-account-me-ef9b78/03-Failed-attempt-1-submit-8db408.png" alt="step 3"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>4</td>
+          <td><b>Failed attempt 2: submit the user&#39;s email with a wrong password</b><br><small>2026-12-23T09:55:18.365Z · https://practicesoftwaretesting.com/auth/login</small>
+            <div class="obs">Observed: HTTP 401; messages shown: login-error=&quot;Invalid email or password&quot;</div>
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-004-04-Locked-account-me-ef9b78/04-Failed-attempt-2-submit-328efe.png"><img loading="lazy" src="prod/TC-LOGIN-004-04-Locked-account-me-ef9b78/04-Failed-attempt-2-submit-328efe.png" alt="step 4"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>5</td>
+          <td><b>Failed attempt 3: submit the user&#39;s email with a wrong password</b><br><small>2026-12-23T09:55:19.105Z · https://practicesoftwaretesting.com/auth/login</small>
+            <div class="obs">Observed: HTTP 401; messages shown: login-error=&quot;Invalid email or password&quot;</div>
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-004-04-Locked-account-me-ef9b78/05-Failed-attempt-3-submit-8bea05.png"><img loading="lazy" src="prod/TC-LOGIN-004-04-Locked-account-me-ef9b78/05-Failed-attempt-3-submit-8bea05.png" alt="step 5"></a></td>
+        </tr>
+        <tr class="passed">
+          <td>6</td>
+          <td><b>Attempt 4: submit a wrong password again</b><br><small>2026-12-23T09:55:20.028Z · https://practicesoftwaretesting.com/auth/login</small>
+            <div class="obs">Observed: HTTP 423; messages shown: login-error=&quot;Account locked, too many failed attempts. Please contact the administrator.&quot;</div>
+            
+            
+          </td>
+          <td class="st">PASSED</td>
+          <td><a href="prod/TC-LOGIN-004-04-Locked-account-me-ef9b78/06-Attempt-4-submit-a-wron-00bc0b.png"><img loading="lazy" src="prod/TC-LOGIN-004-04-Locked-account-me-ef9b78/06-Attempt-4-submit-a-wron-00bc0b.png" alt="step 6"></a></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-005-01 Admin account is not locked after repeated failures <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-005</b> · test case <b>TC-LOGIN-005-01</b> ·
+           env <b>bugs</b> (https://with-bugs.practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/api/login/lockout-api.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Four failed admin login attempts</b><br><small>2026-12-23T09:55:34.387Z</small>
+            <div class="obs">Observed: statuses=401, 401, 401, 401</div>
+            
+            <div><a href="bugs/TC-LOGIN-005-01-Admin-account-is-a2afed/01.01-POST-userslogin-401.json">01.01-POST-userslogin-401.json</a> <small>sha256 0e5195cba52b…</small></div><div><a href="bugs/TC-LOGIN-005-01-Admin-account-is-a2afed/01.02-POST-userslogin-401.json">01.02-POST-userslogin-401.json</a> <small>sha256 06554daa288f…</small></div><div><a href="bugs/TC-LOGIN-005-01-Admin-account-is-a2afed/01.03-POST-userslogin-401.json">01.03-POST-userslogin-401.json</a> <small>sha256 30a5b201e630…</small></div><div><a href="bugs/TC-LOGIN-005-01-Admin-account-is-a2afed/01.04-POST-userslogin-401.json">01.04-POST-userslogin-401.json</a> <small>sha256 f2da8e1d1854…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Admin logs in with the correct password</b><br><small>2026-12-23T09:55:34.948Z</small>
+            <div class="obs">Observed: status=200; access_token present: true</div>
+            
+            <div><a href="bugs/TC-LOGIN-005-01-Admin-account-is-a2afed/02.01-POST-userslogin-200.json">02.01-POST-userslogin-200.json</a> <small>sha256 4a3f85e28962…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-005-01 Admin account is not locked after repeated failures <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-005</b> · test case <b>TC-LOGIN-005-01</b> ·
+           env <b>prod</b> (https://practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/api/login/lockout-api.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Four failed admin login attempts</b><br><small>2026-12-23T09:54:56.441Z</small>
+            <div class="obs">Observed: statuses=401, 401, 401, 401</div>
+            
+            <div><a href="prod/TC-LOGIN-005-01-Admin-account-is-a2afed/01.01-POST-userslogin-401.json">01.01-POST-userslogin-401.json</a> <small>sha256 a4fceb7381ae…</small></div><div><a href="prod/TC-LOGIN-005-01-Admin-account-is-a2afed/01.02-POST-userslogin-401.json">01.02-POST-userslogin-401.json</a> <small>sha256 0178303a0f62…</small></div><div><a href="prod/TC-LOGIN-005-01-Admin-account-is-a2afed/01.03-POST-userslogin-401.json">01.03-POST-userslogin-401.json</a> <small>sha256 a45932024c09…</small></div><div><a href="prod/TC-LOGIN-005-01-Admin-account-is-a2afed/01.04-POST-userslogin-401.json">01.04-POST-userslogin-401.json</a> <small>sha256 329a66f4b9c0…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Admin logs in with the correct password</b><br><small>2026-12-23T09:54:57.677Z</small>
+            <div class="obs">Observed: status=200; access_token present: true</div>
+            
+            <div><a href="prod/TC-LOGIN-005-01-Admin-account-is-a2afed/02.01-POST-userslogin-200.json">02.01-POST-userslogin-200.json</a> <small>sha256 d8fbb51ea641…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test fail">
+        <h2>TC-LOGIN-009-01 GET /users/me does not return the password or its hash <span class="badge">FAILED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-009</b> · test case <b>TC-LOGIN-009-01</b> ·
+           env <b>bugs</b> (https://with-bugs.practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/api/login/credential-exposure-api.spec.ts</code></p>
+        <pre class="err">Error: expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   &quot;password&quot;,
++ ]</pre>
+        <p>Playwright files: <a href="bugs/TC-LOGIN-009-01-GET-usersme-does-f7c856/trace.zip">trace.zip</a></p>
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Precondition: register a fresh customer through the API</b><br><small>2026-12-23T09:55:32.188Z</small>
+            <div class="obs">Observed: customer: qa.auto.17980197321883913@example.com</div>
+            
+            <div><a href="bugs/TC-LOGIN-009-01-GET-usersme-does-f7c856/01.01-POST-usersregister-201.json">01.01-POST-usersregister-201.json</a> <small>sha256 b20d1dd2d982…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Log in as the customer</b><br><small>2026-12-23T09:55:32.492Z</small>
+            <div class="obs">Observed: status=200; access_token present: true</div>
+            
+            <div><a href="bugs/TC-LOGIN-009-01-GET-usersme-does-f7c856/02.01-POST-userslogin-200.json">02.01-POST-userslogin-200.json</a> <small>sha256 f8a9373feb16…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="failed">
+          <td>3</td>
+          <td><b>GET /users/me and inspect the fields returned</b><br><small>2026-12-23T09:55:32.598Z</small>
+            <div class="obs">Observed: status=200; fields returned: id, first_name, last_name, address, city, state, country, postcode, phone, dob, email, password, role, enabled, failed_login_attempts</div><div class="obs">Observed: credential-like fields: password</div>
+            <pre class="err">expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   &quot;password&quot;,
++ ]</pre>
+            <div><a href="bugs/TC-LOGIN-009-01-GET-usersme-does-f7c856/03.01-GET-usersme-200.json">03.01-GET-usersme-200.json</a> <small>sha256 713165c8cb89…</small></div>
+          </td>
+          <td class="st">FAILED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-009-01 GET /users/me does not return the password or its hash <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-009</b> · test case <b>TC-LOGIN-009-01</b> ·
+           env <b>prod</b> (https://practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/api/login/credential-exposure-api.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Precondition: register a fresh customer through the API</b><br><small>2026-12-23T09:54:55.134Z</small>
+            <div class="obs">Observed: customer: qa.auto.1798019695134526@example.com</div>
+            
+            <div><a href="prod/TC-LOGIN-009-01-GET-usersme-does-f7c856/01.01-POST-usersregister-201.json">01.01-POST-usersregister-201.json</a> <small>sha256 47f0f85a7b1f…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>2</td>
+          <td><b>Log in as the customer</b><br><small>2026-12-23T09:54:55.692Z</small>
+            <div class="obs">Observed: status=200; access_token present: true</div>
+            
+            <div><a href="prod/TC-LOGIN-009-01-GET-usersme-does-f7c856/02.01-POST-userslogin-200.json">02.01-POST-userslogin-200.json</a> <small>sha256 d1f5ab63be2e…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr>
+        <tr class="passed">
+          <td>3</td>
+          <td><b>GET /users/me and inspect the fields returned</b><br><small>2026-12-23T09:54:56.054Z</small>
+            <div class="obs">Observed: status=200; fields returned: id, provider, first_name, last_name, phone, dob, email, totp_enabled, created_at, address</div><div class="obs">Observed: credential-like fields: (none)</div>
+            
+            <div><a href="prod/TC-LOGIN-009-01-GET-usersme-does-f7c856/03.01-GET-usersme-200.json">03.01-GET-usersme-200.json</a> <small>sha256 cdcd341c0ee2…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test fail">
+        <h2>TC-LOGIN-009-02 POST /users/register does not echo the password or its hash <span class="badge">FAILED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-009</b> · test case <b>TC-LOGIN-009-02</b> ·
+           env <b>bugs</b> (https://with-bugs.practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/api/login/credential-exposure-api.spec.ts</code></p>
+        <pre class="err">Error: expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   &quot;password&quot;,
++ ]</pre>
+        <p>Playwright files: <a href="bugs/TC-LOGIN-009-02-POST-usersregiste-87a337/trace.zip">trace.zip</a></p>
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="failed">
+          <td>1</td>
+          <td><b>Register a fresh user and inspect the fields returned</b><br><small>2026-12-23T09:55:32.024Z</small>
+            <div class="obs">Observed: status=201; fields returned: first_name, last_name, dob, phone, email, password, address, city, state, country, postcode, role, id</div><div class="obs">Observed: credential-like fields: password</div>
+            <pre class="err">expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   &quot;password&quot;,
++ ]</pre>
+            <div><a href="bugs/TC-LOGIN-009-02-POST-usersregiste-87a337/01.01-POST-usersregister-201.json">01.01-POST-usersregister-201.json</a> <small>sha256 737dc5bc94d0…</small></div>
+          </td>
+          <td class="st">FAILED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr></tbody></table>
+      </section>
+
+      <section class="test pass">
+        <h2>TC-LOGIN-009-02 POST /users/register does not echo the password or its hash <span class="badge">PASSED</span></h2>
+        <p>Requirement <b>REQ-LOGIN-009</b> · test case <b>TC-LOGIN-009-02</b> ·
+           env <b>prod</b> (https://practicesoftwaretesting.com) · chromium ·
+           code <code>4f29260</code> · spec <code>tests/api/login/credential-exposure-api.spec.ts</code></p>
+        
+        
+        <table><thead><tr><th>#</th><th>Step and observations</th><th>Result</th><th>Screenshot</th></tr></thead><tbody>
+        <tr class="passed">
+          <td>1</td>
+          <td><b>Register a fresh user and inspect the fields returned</b><br><small>2026-12-23T09:54:55.144Z</small>
+            <div class="obs">Observed: status=201; fields returned: first_name, last_name, dob, phone, email, id, created_at, address</div><div class="obs">Observed: credential-like fields: (none)</div>
+            
+            <div><a href="prod/TC-LOGIN-009-02-POST-usersregiste-87a337/01.01-POST-usersregister-201.json">01.01-POST-usersregister-201.json</a> <small>sha256 a8b9f239ffea…</small></div>
+          </td>
+          <td class="st">PASSED</td>
+          <td><small>(API step: see the data files)</small></td>
+        </tr></tbody></table>
+      </section>
+</body></html>

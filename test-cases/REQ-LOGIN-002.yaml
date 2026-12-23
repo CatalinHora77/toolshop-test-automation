@@ -27,7 +27,10 @@ cases:
     automation:
       spec: tests/ui/login/login-success.spec.ts
     approval:
-      status: draft
+      status: approved
+      approved_by: CatalinCosminHora
+      approved_at: 2026-12-23T09:49:33.678Z
+      content_sha256: 0e3925bbcf468e9204dec061b1483a46e5fdf0d3c96f711bee23d8716024ea5b
 
   - id: TC-LOGIN-002-02
     title: Admin is redirected to the admin dashboard after login
@@ -45,7 +48,10 @@ cases:
     automation:
       spec: tests/ui/login/login-success.spec.ts
     approval:
-      status: draft
+      status: approved
+      approved_by: CatalinCosminHora
+      approved_at: 2026-12-23T09:49:33.678Z
+      content_sha256: fb79f0171a915b5ca53c4f33bebb17179e7cf248285b2ae8bd4f389997f1dc7a
 
   - id: TC-LOGIN-002-03
     title: Valid credentials return a bearer token that identifies the user
@@ -61,4 +67,7 @@ cases:
     automation:
       spec: tests/api/login/login-api.spec.ts
     approval:
-      status: draft
+      status: approved
+      approved_by: CatalinCosminHora
+      approved_at: 2026-12-23T09:49:33.678Z
+      content_sha256: 5d149acf4d75d6e59a40bc16744138b7f96d1098ef86a6113e9d6d6903ec98d8

@@ -29,7 +29,10 @@ cases:
     automation:
       spec: tests/ui/login/login-invalid-credentials.spec.ts
     approval:
-      status: draft
+      status: approved
+      approved_by: CatalinCosminHora
+      approved_at: 2026-12-23T09:53:20.336Z
+      content_sha256: 99f3461fdc983fff5fb919133442171ead9398f0cb46ac86e569ae40286b120c
 
   - id: TC-LOGIN-003-02
     title: Unregistered email gets the same generic message
@@ -45,7 +48,10 @@ cases:
     automation:
       spec: tests/ui/login/login-invalid-credentials.spec.ts
     approval:
-      status: draft
+      status: approved
+      approved_by: CatalinCosminHora
+      approved_at: 2026-12-23T09:53:20.336Z
+      content_sha256: 4dcd556bdcde08f15af16918763ff2db7be98ac9c456dc5db31db2644a03c196
 
   - id: TC-LOGIN-003-03
     title: Wrong password is rejected with 401 and no token
@@ -59,4 +65,7 @@ cases:
     automation:
       spec: tests/api/login/login-api.spec.ts
     approval:
-      status: draft
+      status: approved
+      approved_by: CatalinCosminHora
+      approved_at: 2026-12-23T09:53:20.336Z
+      content_sha256: 92773d2fc4e9103ae019a8c895cdb28dc1559573757ad44831ff2ec654795316

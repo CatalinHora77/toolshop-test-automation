@@ -37,7 +37,10 @@ cases:
     automation:
       spec: tests/api/login/lockout-api.spec.ts
     approval:
-      status: draft
+      status: approved
+      approved_by: CatalinCosminHora
+      approved_at: 2026-12-23T09:50:00.317Z
+      content_sha256: 5bb4fee446503b7176437dad385db9fa3a65f7ed266a9734e1e220ded04f8d13
 
   - id: TC-LOGIN-004-02
     title: A locked account cannot log in even with the correct password
@@ -53,7 +56,10 @@ cases:
     automation:
       spec: tests/api/login/lockout-api.spec.ts
     approval:
-      status: draft
+      status: approved
+      approved_by: CatalinCosminHora
+      approved_at: 2026-12-23T09:50:00.317Z
+      content_sha256: 74ec469f7a6be14f274cbccc6e2e1a262f690b5fcd68a8edcaa4c11a020bba58
 
   - id: TC-LOGIN-004-03
     title: A successful login resets the failed-attempt counter
@@ -73,7 +79,10 @@ cases:
     automation:
       spec: tests/api/login/lockout-api.spec.ts
     approval:
-      status: draft
+      status: approved
+      approved_by: CatalinCosminHora
+      approved_at: 2026-12-23T09:50:00.317Z
+      content_sha256: a21e523f9a483a0398584e6a2e96a1232a0169cb766c40445a8ca3ffb7d3d223
 
   - id: TC-LOGIN-004-04
     title: Locked-account message is shown on the attempt after three failures
@@ -95,4 +104,7 @@ cases:
     automation:
       spec: tests/ui/login/login-lockout.spec.ts
     approval:
-      status: draft
+      status: approved
+      approved_by: CatalinCosminHora
+      approved_at: 2026-12-23T09:50:00.317Z
+      content_sha256: 763e0fb7505dac2e069c689f9a7dbb3fbc30b829fcfd239d94e6130a1c5cf2d4

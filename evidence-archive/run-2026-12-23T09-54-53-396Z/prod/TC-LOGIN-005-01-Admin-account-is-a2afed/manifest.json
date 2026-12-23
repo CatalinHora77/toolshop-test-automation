@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "runId": "run-2026-12-23T09-54-53-396Z",
+  "testId": "88306687bee201f81a3b-1b39ea67d35c9bb3c92e",
+  "title": "TC-LOGIN-005-01 Admin account is not locked after repeated failures",
+  "file": "tests/api/login/lockout-api.spec.ts",
+  "testCase": "TC-LOGIN-005-01",
+  "requirements": [
+    "REQ-LOGIN-005"
+  ],
+  "project": "prod",
+  "target": {
+    "name": "prod",
+    "baseURL": "https://practicesoftwaretesting.com",
+    "apiURL": "https://api.practicesoftwaretesting.com"
+  },
+  "browser": "chromium",
+  "git": {
+    "commit": "4f29260",
+    "dirty": true
+  },
+  "startedAt": "2026-12-23T09:54:56.428Z",
+  "status": "passed",
+  "steps": [
+    {
+      "index": 1,
+      "title": "Four failed admin login attempts",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:54:56.441Z",
+      "finishedAt": "2026-12-23T09:54:57.676Z",
+      "data": [
+        {
+          "file": "01.01-POST-userslogin-401.json",
+          "sha256": "a4fceb7381aecac45e36536ae4e6f05d7f26365ff751cf700c4ca604da1b9f69"
+        },
+        {
+          "file": "01.02-POST-userslogin-401.json",
+          "sha256": "0178303a0f62314432690931ea992d1c307bd6789f8be9c86218914715f91776"
+        },
+        {
+          "file": "01.03-POST-userslogin-401.json",
+          "sha256": "a45932024c09b571b8896699c388fa2f85fad263cd5b23e29bf3b319a887d5e4"
+        },
+        {
+          "file": "01.04-POST-userslogin-401.json",
+          "sha256": "329a66f4b9c0c1bbfe160657d751bc3b23d1b03a333d3e36d24f9ae4544afd99"
+        }
+      ],
+      "observations": [
+        "statuses=401, 401, 401, 401"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Admin logs in with the correct password",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:54:57.677Z",
+      "finishedAt": "2026-12-23T09:54:57.928Z",
+      "data": [
+        {
+          "file": "02.01-POST-userslogin-200.json",
+          "sha256": "d8fbb51ea641d5827914dd940def478be19b0aae24491cd087fec11201e4b7c2"
+        }
+      ],
+      "observations": [
+        "status=200; access_token present: true"
+      ]
+    }
+  ],
+  "finishedAt": "2026-12-23T09:54:57.934Z"
+}

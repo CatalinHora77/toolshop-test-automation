@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "runId": "run-2026-12-23T09-54-53-396Z",
+  "testId": "44ce176cfc7ff87da089-d5213c0ca80b331994f0",
+  "title": "TC-LOGIN-002-03 Valid credentials return a bearer token that identifies the user",
+  "file": "tests/api/login/login-api.spec.ts",
+  "testCase": "TC-LOGIN-002-03",
+  "requirements": [
+    "REQ-LOGIN-002"
+  ],
+  "project": "bugs",
+  "target": {
+    "name": "bugs",
+    "baseURL": "https://with-bugs.practicesoftwaretesting.com",
+    "apiURL": "https://api-with-bugs.practicesoftwaretesting.com"
+  },
+  "browser": "chromium",
+  "git": {
+    "commit": "4f29260",
+    "dirty": true
+  },
+  "startedAt": "2026-12-23T09:55:35.105Z",
+  "status": "passed",
+  "steps": [
+    {
+      "index": 1,
+      "title": "Precondition: register a fresh customer through the API",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:35.134Z",
+      "finishedAt": "2026-12-23T09:55:35.494Z",
+      "data": [
+        {
+          "file": "01.01-POST-usersregister-201.json",
+          "sha256": "b5a1da162eb3aea9ec39d8c2170c6d250ddf70002e6e9a3d3cdd96428175708a"
+        }
+      ],
+      "observations": [
+        "customer: qa.auto.179801973513422@example.com"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "POST /users/login with the customer credentials",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:35.496Z",
+      "finishedAt": "2026-12-23T09:55:35.604Z",
+      "data": [
+        {
+          "file": "02.01-POST-userslogin-200.json",
+          "sha256": "b6b6b134f779f94ffcb5a43594fb9be259b066a069197c253d151f8cc9360ac4"
+        }
+      ],
+      "observations": [
+        "status=200; token_type=bearer; expires_in=15600000; access_token present: true"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "GET /users/me with the token",
+      "status": "passed",
+      "startedAt": "2026-12-23T09:55:35.606Z",
+      "finishedAt": "2026-12-23T09:55:35.706Z",
+      "data": [
+        {
+          "file": "03.01-GET-usersme-200.json",
+          "sha256": "2cd7e524dd6e23454c96ffd8b7ed521f5104bc406eea6c70e99784363293cd64"
+        }
+      ],
+      "observations": [
+        "status=200; email=qa.auto.179801973513422@example.com"
+      ]
+    }
+  ],
+  "finishedAt": "2026-12-23T09:55:35.725Z"
+}

@@ -1,0 +1,35 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api-with-bugs.practicesoftwaretesting.com/users/me",
+    "headers": {
+      "authorization": "«redacted: 382 chars»"
+    },
+    "body": null,
+    "sentAt": "2026-12-23T09:55:32.599Z"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "date": "Wed, 23 Dec 2026 09:55:32 GMT"
+    },
+    "body": {
+      "id": 9,
+      "first_name": "Qa",
+      "last_name": "Autoiidjbd",
+      "address": "Teststraat 1",
+      "city": "Austin",
+      "state": "TX",
+      "country": "US",
+      "postcode": "12345",
+      "phone": "0612345678",
+      "dob": "1990-01-01",
+      "email": "qa.auto.17980197321883913@example.com",
+      "password": "«redacted: 64 chars»",
+      "role": "user",
+      "enabled": 1,
+      "failed_login_attempts": 0
+    }
+  }
+}
